@@ -69,11 +69,23 @@ Obsidian не рисует ни `<svg>` внутри блока кода, ни `
 
 ## Установка
 
-Один шаг — **Plugins → Add plugin**, спека:
+Пакет лежит в npm, поэтому ставится и обновляется штатным путём.
+
+Через интерфейс — **Плагины → Add plugin**, спека:
 
 ```
-github:BNViking/dsh-diagram-design#v1.0.0
+dsh-diagram-design
 ```
+
+Одной командой в терминале (профиль подставьте свой; в десктопной сборке он называется
+`desktop`):
+
+```bash
+dsh plugin --profile desktop add dsh-diagram-design
+```
+
+Обновление — кнопка «обновить» на странице плагинов: пакет реестровый, новая версия появляется там
+сразу после публикации.
 
 Больше ничего делать не нужно. При активации плагин сам в фоне проверяет и распаковывает скилл,
 создаёт Python-окружение, ставит Playwright и при необходимости один раз докачивает Chromium.
@@ -152,6 +164,12 @@ CLI не обязателен: он для диагностики и офлай�
 Проект не связан с LittleMight и не одобрен ими. `diagram-design` распространяется по MIT,
 © Cathryn Lavery; официальные сборки выходят только из его репозитория. Подробности — `NOTICE`.
 
+## Каталог плагинов
+
+Репозиторий помечен топиком `dsh-plugin` и публикуется в npm — по этим двум признакам каталог
+[dsh-plugin.org](https://dsh-plugin.org/) индексирует плагины. Совместимость: DSH `0.2.2-rc.5` и
+новее, Windows и Linux. Лицензия MIT.
+
 ---
 
 # English
@@ -207,11 +225,22 @@ both sources.
 
 ## Installation
 
-One step — **Plugins → Add plugin** with:
+The package lives in npm, so it installs and upgrades the regular way.
+
+Through the UI — **Plugins → Add plugin** with:
 
 ```
-github:BNViking/dsh-diagram-design#v1.0.0
+dsh-diagram-design
 ```
+
+Or one terminal command (use your own profile name; the desktop build calls it `desktop`):
+
+```bash
+dsh plugin --profile desktop add dsh-diagram-design
+```
+
+Upgrading is the **update** button on the Plugins page: because the package is in the registry, a new
+version shows up there right after publication.
 
 Nothing else. On activation the plugin verifies and unpacks the skill, creates a Python virtual
 environment, installs Playwright and downloads Chromium once if needed. The skill enters the
@@ -290,3 +319,9 @@ cannot be tagged with an unrecorded version. Current version — **v1.0.0**.
 
 Not affiliated with or endorsed by LittleMight. `diagram-design` is MIT licensed, © Cathryn
 Lavery; official builds come only from its own repository. See `NOTICE`.
+
+## Plugin directory
+
+The repository carries the `dsh-plugin` topic and ships to npm — the two signals
+[dsh-plugin.org](https://dsh-plugin.org/) uses to index plugins. Compatibility: DSH `0.2.2-rc.5`
+and newer, Windows and Linux. License: MIT.
