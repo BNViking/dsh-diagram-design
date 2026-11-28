@@ -365,10 +365,17 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
 // ---------------------------------------------------------------------------
 {
   const source = await readFile(join(here, '..', 'client.js'), 'utf8')
-  const fakeReact = {
+  // Strict on purpose: the plugin-side React table is not guaranteed to expose
+  // hooks, and a layer that throws is silently replaced by its own code block.
+  // Reaching for anything but createElement fails here instead of in the page.
+  const fakeReact = new Proxy({
     createElement: (type, props, ...children) => ({ type, props: props ?? {}, children }),
-    useMemo: compute => compute(),
-  }
+  }, {
+    get(target, property) {
+      if (property in target) return target[property]
+      throw new Error(`the client half must not use React.${String(property)}`)
+    },
+  })
   let factory
   const sandbox = { window: { __ModuleLoader__: { load: registration => { factory = registration.factory } } } }
   runInNewContext(source, sandbox)
@@ -402,8 +409,10 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   record('client', 'the code block is replaced, not nested twice',
     safe?.type === 'figure' && safe.children.every(child => child?.type !== 'CODE'))
 
-  const streaming = render({ streaming: true, code: '<svg viewBox="0 0 10 10"></svg>' })
-  record('client', 'a streaming fence keeps the code block', streaming === 'CODE')
+  const partial = render({ streaming: true, code: '<svg viewBox="0 0 10 10"><rect' })
+  record('client', 'a partly streamed fence keeps the code block', partial === 'CODE')
+  const closedMidStream = render({ streaming: true, code: '<svg viewBox="0 0 10 10"></svg>' })
+  record('client', 'a closed svg renders even mid-stream', closedMidStream?.type === 'figure')
 
   const scripted = render({ code: '<svg><script>alert(1)</script></svg>' })
   record('client', 'a script body falls back to code', scripted === 'CODE')
