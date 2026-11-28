@@ -400,15 +400,29 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   await rm(mdPath, { force: true })
   await rm(svgPath, { force: true })
 
-  // --out: both artefacts into one folder, which is how a vault consumes them.
+  // --out: the image goes to the folder, the note stays with its source, and the
+  // link between them is relative (that is what a vault needs).
   const outDir = join(here, 'out-test')
   const toFolder = await invoke('diagram-md', `${viking} --obsidian --out ${outDir}`)
-  const outMd = await readFile(join(outDir, 'viking-flowchart.md'), 'utf8').catch(() => '')
+  const outMd = await readFile(mdPath, 'utf8').catch(() => '')
   const outSvg = await stat(join(outDir, 'viking-flowchart.svg')).catch(() => undefined)
-  record('commands', '/diagram-md --out puts the note and its image in one folder',
-    toFolder?.kind === 'success' && outMd.includes('![[viking-flowchart.svg]]') && outSvg !== undefined,
-    `${(outMd.split('\n').find(line => line.includes('[[')) ?? '').trim()}`)
+  record('commands', '/diagram-md --out sends the image to the folder, not the note',
+    toFolder?.kind === 'success' && outMd.includes('![[viking-flowchart.svg]]') && outSvg !== undefined
+      && !existsSync(join(outDir, 'viking-flowchart.md')),
+    outSvg ? 'заметка рядом с исходником, svg в папке' : 'svg не создан')
+  await rm(mdPath, { force: true })
   await rm(outDir, { recursive: true, force: true })
+
+  // A vault path contains spaces, so the argument parser must honour quotes.
+  const spacedOut = join(here, 'out test dir')
+  const spaced = await invoke('diagram-md', `${viking} --obsidian --out "${spacedOut}"`)
+  const spacedMd = await readFile(mdPath, 'utf8').catch(() => '')
+  const spacedSvg = await stat(join(spacedOut, 'viking-flowchart.svg')).catch(() => undefined)
+  record('commands', '/diagram-md accepts a quoted path with a space',
+    spaced?.kind === 'success' && spacedMd.includes('[[viking-flowchart.svg]]') && spacedSvg !== undefined,
+    spaced?.kind === 'success' ? 'папка с пробелом отработала' : tail(spaced?.text ?? '', 90))
+  await rm(mdPath, { force: true })
+  await rm(spacedOut, { recursive: true, force: true })
 }
 
 // ---------------------------------------------------------------------------

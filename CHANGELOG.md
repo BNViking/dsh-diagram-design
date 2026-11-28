@@ -10,6 +10,19 @@
 
 ## [Unreleased]
 
+## [1.3.1] — 2026-11-28
+
+### Исправлено
+
+- **Путь с пробелом ломал команды.** `/diagram-md` и `/diagram-export` (а также `/diagram-check`,
+  `/diagram-verify`, `/diagram-profile`) делили ввод по пробелам, поэтому `--out "C:\…\Obsidian
+  Vault\assets"` разваливался на части. Разбор стал учитывать двойные кавычки.
+- **`--out` клал заметку в папку картинок.** Семантика уточнена по смыслу: `--out` — это место
+  для **картинки**, заметка остаётся рядом с исходником, а ссылка между ними считается
+  относительной (`![](../assets/flow.svg)`). Для vault это то, что нужно: изображения в `assets/`,
+  заметки там, где вы их пишете. Режим `--obsidian` по-прежнему пишет `![[name.svg]]`, которому
+  путь не важен.
+
 ## [1.3.0] — 2026-11-28
 
 ### Добавлено
@@ -137,6 +150,13 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.3.1 (2026-11-28)** — a path with a space broke every command that parses arguments:
+`--out "C:\…\Obsidian Vault\assets"` fell apart into pieces, so the parser now honours double
+quotes. And `--out` is the place for the **image**: the note stays beside its source and the link
+between them is computed relative (`![](../assets/flow.svg)`), which is what a vault wants —
+pictures in `assets/`, notes where you write them. `--obsidian` still emits `![[name.svg]]`, for
+which the folder does not matter.
 
 **1.3.0 (2026-11-28)** — `/diagram-md --out <dir>` writes both the `.svg` and the `.md` into one
 folder instead of beside the source, so a diagram lands straight in a vault's `assets/`. Both flag
