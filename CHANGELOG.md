@@ -10,6 +10,15 @@
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-11-28
+
+### Исправлено
+
+- **Эмбед диаграммы в Obsidian выглядел мелким.** Апстримный SVG несёт только `viewBox`, а внутри
+  `<img>` — то, чем Obsidian и GitHub рисуют вставленный файл — браузер без `width`/`height`
+  берёт дефолт 300×150. `/diagram-md` теперь проставляет сайдкару собственные размеры из
+  `viewBox`, поэтому диаграмма в заметке занимает ширину по контейнеру и сохраняет пропорции.
+
 ## [1.2.0] — 2026-11-28
 
 ### Добавлено
@@ -22,7 +31,6 @@
 
 ## [1.1.1] — 2026-11-28
 
-## [1.1.1] — 2026-11-28
 
 ### Исправлено
 
@@ -39,7 +47,6 @@
 
 ## [1.1.0] — 2026-11-28
 
-## [1.1.0] — 2026-11-28
 
 ### Добавлено
 
@@ -114,6 +121,11 @@
 
 ## English summary
 
+**1.2.1 (2026-11-28)** — a diagram embedded in Obsidian arrived tiny: the upstream SVG carries
+only a `viewBox`, and inside the `<img>` that Obsidian and GitHub use a browser falls back to
+300×150. `/diagram-md` now writes the intrinsic `width`/`height` from the `viewBox`, so the diagram
+fills the note width and keeps its proportions.
+
 **1.2.0 (2026-11-28)** — `/diagram-md`: a diagram now reaches a Markdown note, which matters
 because Obsidian renders neither an `<svg>` inside a code block nor an `.html` file. The command
 exports the `.svg` sidecar and writes a `.md` beside it — an `![](….svg)` link by default, an
@@ -145,3 +157,4 @@ rendered, export matrix, four import extractors, command handlers, negative fixt
 `/diagram-export` no longer forwards unknown flags upstream, a failed run no longer leaves a stale
 "all checks OK", an in-progress run no longer claims it has not started, `--uninstall` removes the
 empty `skills/` parent, and patch config values are validated instead of silently coerced.
+

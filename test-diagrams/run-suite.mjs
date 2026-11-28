@@ -367,6 +367,11 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   record('commands', '/diagram-md --obsidian writes an embed plus the svg',
     embed?.kind === 'success' && embedText.includes('![[viking-flowchart.svg]]'), tail(embedText, 80))
 
+  // An <img> embed needs an intrinsic size, or the browser shows it at 300×150.
+  const sidecar = await readFile(svgPath, 'utf8').catch(() => '')
+  record('commands', '/diagram-md gives the svg its intrinsic size',
+    /<svg[^>]*\bwidth="\d+"[^>]*\bheight="\d+"/.test(sidecar), (sidecar.match(/<svg[^>]*>/) ?? [''])[0].slice(0, 90))
+
   const inline = await invoke('diagram-md', `${viking} --inline`)
   const inlineText = await readFile(mdPath, 'utf8').catch(() => '')
   record('commands', '/diagram-md --inline puts the svg into the note',
