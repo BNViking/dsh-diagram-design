@@ -1,54 +1,148 @@
-# Diagram Design
+# dsh-diagram-design
 
-Editorial diagrams for DeepSeek Harness: 52 diagram types rendered as a single
-self-contained HTML file with inline SVG — no build step, no JavaScript required
-to view, no external images.
+Русский · [English below](#english)
 
-This bundle is an installer, not a copy. The skill itself lives upstream in
-[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)
-and is fetched at a pinned commit; nothing from that repository is stored here.
+Неофициальный установщик агентского скилла **diagram-design** для DeepSeek Harness.
+Ставит апстрим, не форкая его: скилл скачивается по зафиксированному коммиту, а репозиторий
+владеет только обвязкой — бандлом, само-провижинингом, командами и починкой Windows-окружения.
 
-## What you get
+## Что это даёт
 
-- **Diagram types** — architecture, flowchart, sequence, state machine, ER,
-  timeline, swimlane, Sankey, Wardley, Gantt, class, dependency graph and the
-  rest of the upstream catalogue, in minimal light, minimal dark and
-  full-editorial variants.
-- **Import** — `.drawio` (including `.drawio.png` with embedded XML), Mermaid
-  (`.mmd`, `.mermaid`, fenced blocks), `.excalidraw`, PlantUML. Parsed as text:
-  no browser, no network.
-- **Export** — SVG from the standard library; PNG and PDF through Playwright.
-- **Brand profiles** — `~/.diagram-design/profiles/<slug>.md`, selected per
-  project with a `.diagram-design` marker.
+Диаграммы в редакционном стиле: 52 типа, каждый в трёх вариантах (minimal light, minimal dark,
+full editorial). На выходе — один самодостаточный `.html` с инлайновым SVG: без сборки, без
+внешних картинок, без JS для просмотра.
 
-## Installation
+- **Типы** — архитектура, flowchart, sequence, state machine, ER, timeline, swimlane, Sankey,
+  Wardley, Gantt, UML class, dependency graph и остальной каталог апстрима.
+- **Импорт** — `.drawio` (включая `.drawio.png` со встроенным XML), Mermaid (`.mmd`,
+  `.mermaid`, фенсы), `.excalidraw`, PlantUML. Разбор текстовый: ни браузера, ни сети.
+- **Экспорт** — SVG из стандартной библиотеки; PNG и PDF через Playwright.
+- **Бренд** — профили в `~/.diagram-design/profiles/<slug>.md`, выбираются маркером
+  `.diagram-design` в проекте.
 
-Add the bundle in **Plugins → Add plugin** with the repository spec:
+## Установка
+
+Один шаг — **Plugins → Add plugin**, спека:
 
 ```
 github:BNViking/dsh-diagram-design#v1.0.0
 ```
 
-That is the whole procedure. On first activation the plugin provisions itself in
-the background: it verifies and unpacks the skill, creates a Python virtual
-environment, installs Playwright, and downloads a Chromium build only when none
-matching is already cached. The skill appears in the skill catalogue as soon as
-the files land — no restart needed for that step.
+Больше ничего делать не нужно. При активации плагин сам в фоне проверяет и распаковывает скилл,
+создаёт Python-окружение, ставит Playwright и при необходимости один раз докачивает Chromium.
+Скилл появляется в каталоге навыков сразу после распаковки — перезапуск для этого не нужен.
 
-Watch progress in `/diagram-doctor`, or force a run with `/diagram-setup`.
+Прогресс — `/diagram-doctor`, принудительный прогон — `/diagram-setup`.
 
-Where things go (outside the package, so upgrades never touch them):
+## Куда что ставится
+
+Всё живёт вне пакета, поэтому обновление бандла ничего не затирает:
+
+| Путь | Что там |
+|---|---|
+| `<DSH_HOME>/diagram-design/skills/diagram-design/` | скачанный скилл (326 файлов) |
+| `<DSH_HOME>/diagram-design/venv/` | Python-окружение с Playwright |
+| `<DSH_HOME>/diagram-design/bin/python3.cmd` | шим `python3` для порождённых shell'ов |
+| `<DSH_HOME>/diagram-design/state.json` | что установлено и последняя ошибка |
+| `<DSH_HOME>/diagram-design/logs/provision.log` | журнал прогонов |
+| `~/.diagram-design/profiles/` | ваши бренд-профили (не удаляются) |
+
+`<DSH_HOME>` — это `%USERPROFILE%\.dsh` на Windows, если переменная `DSH_HOME` не задана.
+
+## Команды
+
+| Команда | Назначение |
+|---|---|
+| `/diagram-setup` | установить или починить сейчас |
+| `/diagram-doctor` | пин, python, Playwright, Chromium, проверки, последняя ошибка |
+| `/diagram-check <file.html>` | апстримный `self_check.py` |
+| `/diagram-verify <file.html>` | апстримный `verify_geometry.py` (сетка 4px) |
+| `/diagram-export <file.html> [--png\|--pdf] [--scale=N]` | по умолчанию SVG |
+| `/diagram-import <file>` | draw.io / Mermaid / Excalidraw / PlantUML → IR |
+| `/diagram-profile [list\|use <slug>]` | бренд-профили |
+
+Рисование диаграммы — обычный язык («сделай flowchart входа в систему»), потому что это работа
+скилла, а не команды.
+
+## CLI
+
+```bash
+node scripts/setup.mjs --dry-run     # план, ничего не пишет
+node scripts/setup.mjs               # установить сейчас
+node scripts/setup.mjs --pin <sha>   # попробовать другой коммит апстрима
+node scripts/setup.mjs --offline     # только из кэша
+node scripts/setup.mjs --uninstall   # убрать skills/, venv/, bin/, cache/
+```
+
+CLI не обязателен: он для диагностики и офлайн-установок.
+
+## Требования и пределы
+
+- **Node** 22+ (идёт вместе с DSH).
+- **Python 3.10+** с рабочим `pip` или `uv`. Для **генерации** диаграмм Python не нужен — только
+  для экспорта, импорта и проверок. Без Python эти команды говорят об этом, а не молчат.
+- **PNG/PDF** требуют Playwright и сборку Chromium. Версия `playwright` запинена (`1.60.0`);
+  если в кэше браузеров уже есть нужная сборка, скачивания не будет.
+- Офлайн-машина не сможет выполнить первую установку: нужен один раз скачать архив со скиллом.
+- Результат — отрисованный артефакт, а не редактируемый исходник: диффать в ревью нечего. Для
+  диаграмм, которые живут в git и меняются каждый спринт, сам апстрим советует Mermaid.
+
+## Версии
+
+Версионирование по semver: `MAJOR` ломает установку, `MINOR` добавляет поведение, `PATCH`
+исправляет. Журнал — `CHANGELOG.md`, и `scripts/verify.mjs` сверяет его с `package.json`, так что
+версию без записи отметить нельзя. Текущая версия — **v1.0.0**.
+
+## Неофициально
+
+Проект не связан с LittleMight и не одобрен ими. `diagram-design` распространяется по MIT,
+© Cathryn Lavery; официальные сборки выходят только из его репозитория. Подробности — `NOTICE`.
+
+---
+
+# English
+
+## What it gives you
+
+Editorial diagrams: 52 types in three variants. The output is one self-contained `.html` with
+inline SVG — no build step, no external images.
+
+- **Types** — architecture, flowchart, sequence, state machine, ER, timeline, swimlane, Sankey,
+  Wardley, Gantt, UML class, dependency graph and the rest of the upstream catalogue.
+- **Import** — `.drawio` (including `.drawio.png` with embedded XML), Mermaid, `.excalidraw`,
+  PlantUML. Parsed as text: no browser, no network.
+- **Export** — SVG from the standard library; PNG and PDF through Playwright.
+- **Brand** — profiles in `~/.diagram-design/profiles/<slug>.md`, selected per project with a
+  `.diagram-design` marker.
+
+## Installation
+
+One step — **Plugins → Add plugin** with:
+
+```
+github:BNViking/dsh-diagram-design#v1.0.0
+```
+
+Nothing else. On activation the plugin verifies and unpacks the skill, creates a Python virtual
+environment, installs Playwright and downloads Chromium once if needed. The skill enters the
+catalogue as soon as the files land — no restart required for that.
+
+Progress: `/diagram-doctor`. Force a run: `/diagram-setup`.
+
+## Where things go
+
+Everything lives outside the package, so upgrades never touch it:
 
 | Path | Content |
 |---|---|
-| `<DSH_HOME>/diagram-design/skills/diagram-design/` | the fetched skill |
-| `<DSH_HOME>/diagram-design/venv/` | Python venv with Playwright |
+| `<DSH_HOME>/diagram-design/skills/diagram-design/` | the fetched skill (326 files) |
+| `<DSH_HOME>/diagram-design/venv/` | Python virtual environment with Playwright |
 | `<DSH_HOME>/diagram-design/bin/python3.cmd` | `python3` shim for spawned shells |
-| `<DSH_HOME>/diagram-design/state.json` | what was installed, and any last error |
+| `<DSH_HOME>/diagram-design/state.json` | what is installed, and the last error |
 | `<DSH_HOME>/diagram-design/logs/provision.log` | step-by-step log |
 | `~/.diagram-design/profiles/` | your brand profiles (never removed) |
 
-`<DSH_HOME>` is `%USERPROFILE%\.dsh` on Windows unless you set `DSH_HOME`.
+`<DSH_HOME>` defaults to `%USERPROFILE%\.dsh` on Windows unless `DSH_HOME` is set.
 
 ## Commands
 
@@ -57,13 +151,13 @@ Where things go (outside the package, so upgrades never touch them):
 | `/diagram-setup` | provision or repair now |
 | `/diagram-doctor` | pin, python, Playwright, Chromium, checks, last error |
 | `/diagram-check <file.html>` | upstream `self_check.py` |
-| `/diagram-verify <file.html>` | upstream `verify_geometry.py` |
+| `/diagram-verify <file.html>` | upstream `verify_geometry.py` (4px grid) |
 | `/diagram-export <file.html> [--png\|--pdf] [--scale=N]` | SVG by default |
 | `/diagram-import <file>` | draw.io / Mermaid / Excalidraw / PlantUML → IR |
 | `/diagram-profile [list\|use <slug>]` | brand profiles |
 
-Drawing a diagram is plain language — "make me a flowchart of the login flow" —
-because that is the skill's job, not a command's.
+Drawing a diagram is plain language — "make me a flowchart of the login flow" — because that is
+the skill's job, not a command's.
 
 ## CLI
 
@@ -80,20 +174,22 @@ The CLI is optional. It exists for diagnosis and offline installs.
 ## Requirements and limits
 
 - **Node** 22+ (provided by DSH).
-- **Python 3.10+** with a working `pip`, or `uv`. Diagram *generation* needs
-  neither — only the export, import and check scripts do. Without Python those
-  commands say so instead of failing silently.
-- **PNG/PDF** need Playwright and a Chromium build. The bundle pins
-  `playwright==1.60.0` and reuses `chromium-1223` if the browser cache already
-  has it; otherwise it downloads it once.
-- An offline machine cannot complete first-time provisioning. The skill reports
-  the failure through `/diagram-doctor` and in the model's context.
-- The output is a rendered artefact, not an editable source: there is nothing
-  meaningful to diff in review. For diagrams that must live in git and change
-  every sprint, upstream itself recommends Mermaid.
+- **Python 3.10+** with a working `pip`, or `uv`. Diagram *generation* needs neither — only
+  export, import and self-check do. Without Python those commands say so instead of failing
+  silently.
+- **PNG/PDF** need Playwright and a Chromium build. The version is pinned (`1.60.0`); when a
+  matching build is already cached, nothing is downloaded.
+- An offline machine cannot complete first-time provisioning: the skill archive is fetched once.
+- The output is a rendered artefact, not an editable source. For diagrams that live in git and
+  change every sprint, upstream itself recommends Mermaid.
+
+## Versions
+
+Semantic versioning: `MAJOR` breaks an installed setup, `MINOR` adds behaviour, `PATCH` fixes.
+`CHANGELOG.md` is the record, and `scripts/verify.mjs` ties it to `package.json`, so a release
+cannot be tagged with an unrecorded version. Current version — **v1.0.0**.
 
 ## Unofficial
 
-Not affiliated with or endorsed by LittleMight. `diagram-design` is MIT
-licensed, © Cathryn Lavery; official builds come only from its own repository.
-See `NOTICE`.
+Not affiliated with or endorsed by LittleMight. `diagram-design` is MIT licensed, © Cathryn
+Lavery; official builds come only from its own repository. See `NOTICE`.

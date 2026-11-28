@@ -1,10 +1,47 @@
 dsh-diagram-design
 ==================
 
+Неофициальный установщик агентского скилла diagram-design для DeepSeek Harness.
+
+Сам скилл в этот пакет не входит. Он скачивается при установке из репозитория апстрима,
+закреплённого по коммиту:
+
+  репозиторий: https://github.com/cathrynlavery/diagram-design
+  коммит:      795eec47fd376e5dda0b9e056a49520060cd2f13 (2026-11-26)
+  путь скилла: skills/diagram-design
+  версия:      2.6
+  лицензия:    MIT
+  автор:       Cathryn Lavery (LittleMight)
+
+Архив сверяется по SHA-256 до распаковки:
+
+  e7ca14a49a07a599fe11562428762ac8c2060f3e32e5b2930be78b6e5353b58e
+
+Ни один файл из того репозитория не хранится и не распространяется этим пакетом.
+
+Код этого репозитория (манифест бандла, патч лоадера, скрипты провижининга, команды,
+документация) распространяется по MIT; см. LICENSE.
+
+Иконка плагина (icon.svg) — собственная работа автора, производная от его же эмблемы. Она не
+взята из апстрима diagram-design и не связана с его артом.
+
+Статус
+------
+
+Проект НЕ связан с LittleMight и не одобрен ни LittleMight, ни Cathryn Lavery. Официальные
+сборки diagram-design выходят только из его собственного репозитория. Названия
+«diagram-design» и «Diagram Design» использованы здесь исключительно чтобы обозначить, какой
+апстримный скилл ставит этот установщик.
+
+---
+
+dsh-diagram-design
+==================
+
 Unofficial installer for the diagram-design agent skill in DeepSeek Harness.
 
-The skill itself is not part of this package. It is fetched at install time
-from the upstream repository, pinned by commit:
+The skill itself is not part of this package. It is fetched at install time from the upstream
+repository, pinned by commit:
 
   repository: https://github.com/cathrynlavery/diagram-design
   commit:     795eec47fd376e5dda0b9e056a49520060cd2f13 (2026-11-26)
@@ -17,25 +54,22 @@ The tarball is verified against SHA-256 before anything is unpacked:
 
   e7ca14a49a07a599fe11562428762ac8c2060f3e32e5b2930be78b6e5353b58e
 
-No file from that repository is stored in this repository or redistributed in
-this package.
+No file from that repository is stored in this repository or redistributed in this package.
 
-The code in this repository (bundle manifest, loader patch, provisioning
-scripts, commands, documentation) is MIT licensed; see LICENSE.
+The code in this repository (bundle manifest, loader patch, provisioning scripts, commands,
+documentation) is MIT licensed; see LICENSE.
 
-The plugin icon (icon.svg) is the author's own artwork, derived from the
-author's own emblem. It is not taken from, based on, or related to upstream
-diagram-design artwork, and it grants no rights to that emblem.
+The plugin icon (icon.svg) is the author's own artwork, derived from the author's own emblem. It is
+not taken from, based on, or related to upstream diagram-design artwork, and it grants no rights to
+that emblem.
 
 Status
 ------
 
-This project is NOT affiliated with, endorsed by, or maintained by LittleMight
-or Cathryn Lavery. Official builds of diagram-design come only from its own
-repository. The names "diagram-design" and "Diagram Design" are used here only
-to describe which upstream skill this installer fetches.
+This project is NOT affiliated with, endorsed by, or maintained by LittleMight or Cathryn Lavery.
+Official builds of diagram-design come only from its own repository. The names "diagram-design"
+and "Diagram Design" are used here only to describe which upstream skill this installer fetches.
 
-Third-party runtime dependencies, installed on the user's machine and not
-redistributed here:
+Third-party runtime dependencies, installed on the user's machine and not redistributed here:
 
   Playwright (Apache-2.0) and a Chromium build (BSD-style)

@@ -8,8 +8,8 @@ on:
 
 jobs:
   verify:
-    # Windows is not optional here: the whole point of the bundle is surviving a
-    # `python3` that is a Store stub and a `python` without pip.
+    # Windows здесь обязателен: весь смысл бандла — выжить там, где `python3` это
+    # заглушка Microsoft Store, а первый `python` в PATH идёт без pip.
     strategy:
       fail-fast: false
       matrix:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: gates
+      - name: гейты
         run: node scripts/verify.mjs
-      - name: provisioning plan (no writes)
+      - name: план провижининга (без записей)
         run: node scripts/setup.mjs --dry-run
