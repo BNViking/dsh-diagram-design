@@ -10,6 +10,25 @@
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-11-28
+
+### Добавлено
+
+- **Пакет публикуется в npm, поэтому обновления видны в менеджере плагинов.** Приложение проверяет
+  версии только у пакетов с `update === 'registry'`, а git-спека в этот набор не попадает: теги не
+  упорядочены, «новее» для менеджера не существует. Теперь установка реестровая, и кнопка
+  «обновить» на странице плагинов показывает новую версию.
+- `/diagram-doctor` печатает версию пакета и последнюю в реестре — на случай, когда страница
+  плагинов не открыта: `package: 1.4.0 — последняя в реестре`.
+
+### Изменилось
+
+- Рекомендуемая спека — `dsh-diagram-design@^1.4.0` вместо `github:…#v1.3.1`. Провижининг скилла,
+  команды и профили бренда не меняются; репроизводимость чуть слабее диапазона, зато обновление
+  идёт штатным путём.
+- Заглушка `0.0.0-stage`, которую npm создаёт при первой (staged) публикации, помечена как
+  deprecated, чтобы её нельзя было установить по имени.
+
 ## [1.3.1] — 2026-11-28
 
 ### Исправлено
@@ -150,6 +169,14 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.4.0 (2026-11-28)** — the package now lives in npm, which is what makes updates visible in
+Plugins: the app checks versions only for packages with `update === 'registry'`, and a git spec
+never qualifies because tags have no ordering. The recommended spec becomes
+`dsh-diagram-design@^1.4.0`; provisioning, commands and brand profiles are unchanged.
+`/diagram-doctor` gained a `package:` line showing the installed version against the latest in the
+registry. The `0.0.0-stage` placeholder npm creates for a staged first publish is deprecated so it
+cannot be installed by name.
 
 **1.3.1 (2026-11-28)** — a path with a space broke every command that parses arguments:
 `--out "C:\…\Obsidian Vault\assets"` fell apart into pieces, so the parser now honours double

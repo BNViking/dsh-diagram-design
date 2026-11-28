@@ -303,6 +303,9 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   const doctor = await invoke('diagram-doctor')
   record('commands', '/diagram-doctor reports state', doctor?.kind === 'success' && /upstream:/.test(doctor.text ?? ''),
     tail(doctor?.text ?? '', 120))
+  record('commands', '/diagram-doctor reports the package version',
+    /package: \d+\.\d+\.\d+/.test(doctor?.text ?? ''),
+    (doctor?.text ?? '').split('\n').find(line => line.startsWith('package:')) ?? 'нет строки')
 
   const check = await invoke('diagram-check', join(ASSETS, 'example-flowchart.html'))
   record('commands', '/diagram-check runs self_check', check?.kind === 'success' && /OK/.test(check.text ?? ''),
