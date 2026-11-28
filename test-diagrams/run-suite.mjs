@@ -377,6 +377,19 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   record('commands', '/diagram-md --inline puts the svg into the note',
     inline?.kind === 'success' && inlineText.includes('<svg') && inlineText.includes('</svg>'),
     `${Math.round(inlineText.length / 1024)} KB заметки`)
+  record('commands', '/diagram-md --inline drops the style block and the font import',
+    !inlineText.includes('<style') && !inlineText.includes('googleapis'),
+    inlineText.includes('googleapis') ? 'импорт остался' : 'внешних ссылок нет')
+  // A blank line *between* the title and the element is fine and required; one
+  // *inside* the element ends the Markdown HTML block and spills the rest as text.
+  const element = inlineText.slice(inlineText.indexOf('<svg'), inlineText.lastIndexOf('</svg>'))
+  const inlineRoot = element.match(/<svg\b[^>]*>/i)?.[0] ?? ''
+  record('commands', '/diagram-md --inline leaves no blank line inside the element',
+    element.length > 0 && !/\n[ \t]*\n/.test(element),
+    /\n[ \t]*\n/.test(element) ? 'пустая строка внутри' : `${element.split('\n').length} строк без разрывов`)
+  record('commands', '/diagram-md --inline scales to the note width',
+    /width="100%"/.test(inlineRoot) && !/height="/.test(inlineRoot),
+    inlineRoot.slice(0, 80))
 
   const plain = await invoke('diagram-md', viking)
   const plainText = await readFile(mdPath, 'utf8').catch(() => '')

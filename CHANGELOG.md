@@ -10,6 +10,13 @@
 
 ## [Unreleased]
 
+## [1.2.2] — 2026-11-28
+
+### Исправлено
+
+- **Инлайн-диаграмма в заметке Obsidian не отрисовывалась.** Внутри SVG оставались пустые строки, а пустая строка в Markdown закрывает HTML-блок: Obsidian переставал считать разметку разметкой и вываливал остаток файла текстом. `--inline` теперь вычищает пустые строки и висячие пробелы внутри элемента — 48 строк без единого разрыва.
+- **Диаграмма вылезала за поля заметки.** Для эмбеда через `<img>` нужна пиксельная ширина, но в тексте тот же `width="1000"` честно растягивал элемент на 1000 px. Теперь инлайн получает `width="100%"` без высоты и масштабируется по ширине заметки, сохраняя пропорции через `viewBox`. Сайдкар для `<img>` по-прежнему получает свои размеры.
+
 ## [1.2.1] — 2026-11-28
 
 ### Исправлено
@@ -120,6 +127,12 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.2.2 (2026-11-28)** — two reasons an inline diagram misbehaved in a note. Blank lines inside the
+SVG ended the Markdown HTML block, so Obsidian spilled the rest of the file as text; `--inline` now
+strips them. And the intrinsic pixel width is right for an `<img>` embed but made an inline element
+1000 px wide, overflowing the note column; inline output now carries `width="100%"` with no height
+and scales through its `viewBox`.
 
 **1.2.1 (2026-11-28)** — a diagram embedded in Obsidian arrived tiny: the upstream SVG carries
 only a `viewBox`, and inside the `<img>` that Obsidian and GitHub use a browser falls back to
