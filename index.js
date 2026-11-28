@@ -24,8 +24,6 @@ function prependShimToPath() {
 }
 
 export function apply(ctx, config = {}) {
-  const autoProvision = config.autoProvision !== false
-  const allowBrowser = config.browser !== 'skip'
   const log = line => {
     try {
       ctx.logger?.info?.(`diagram-design: ${line}`)
@@ -33,6 +31,21 @@ export function apply(ctx, config = {}) {
       // Logging must never break activation.
     }
   }
+
+  // The patch carries two switches. A typo there is a typo, not a new mode, so
+  // it is reported and falls back — silently changing behaviour would be worse.
+  // (A formal Config schema would need schemastery, which would make this bundle
+  // depend on a package; it currently depends on nothing.)
+  const autoProvision = typeof config.autoProvision === 'boolean' ? config.autoProvision : true
+  if (config.autoProvision !== undefined && typeof config.autoProvision !== 'boolean') {
+    log(`autoProvision must be true or false, got ${JSON.stringify(config.autoProvision)}; using true`)
+  }
+  const BROWSER_MODES = ['auto', 'skip']
+  const browserMode = BROWSER_MODES.includes(config.browser) ? config.browser : 'auto'
+  if (config.browser !== undefined && !BROWSER_MODES.includes(config.browser)) {
+    log(`browser must be "auto" or "skip", got ${JSON.stringify(config.browser)}; using "auto"`)
+  }
+  const allowBrowser = browserMode !== 'skip'
 
   prependShimToPath()
   registerCommands(ctx, config)

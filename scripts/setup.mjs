@@ -17,8 +17,6 @@ function usage() {
 Usage: node scripts/setup.mjs [options]
 
   --dry-run        print the plan and exit without writing anything
-  --yes            non-interactive (provisioning never prompts anyway)
-  --reuse          accept existing venv, Playwright and Chromium
   --offline        use only cache/<tarball>; fail instead of downloading
   --pin <sha>      provision a different upstream commit (records the hash as untrusted)
   --no-browser     skip the Chromium download (PNG/PDF stay unavailable)

@@ -13,3 +13,6 @@ test-diagrams/export/
 test-diagrams/gallery.html
 test-diagrams/*.png
 test-diagrams/*.html
+
+# local brand choice for this checkout, not repo content
+.diagram-design

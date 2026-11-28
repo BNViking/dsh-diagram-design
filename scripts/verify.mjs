@@ -55,6 +55,18 @@ if (pkg) {
 
 // --- manifest.json ---------------------------------------------------------
 const manifest = readJson('manifest.json')
+// --- CHANGELOG.md ---------------------------------------------------------
+let changelog
+try {
+  changelog = readFileSync(join(repo, 'CHANGELOG.md'), 'utf8')
+} catch {
+  failures.push('changelog: CHANGELOG.md is missing')
+}
+if (changelog) {
+  check('changelog: records the current version', changelog.includes(`## [${pkg?.version}]`), pkg?.version)
+  check('changelog: has an Unreleased section', /^## \[Unreleased\]/m.test(changelog))
+}
+
 if (manifest) {
   const up = manifest.upstream ?? {}
   check('manifest: commit is a full sha', /^[0-9a-f]{40}$/.test(up.commit ?? ''), up.commit)
