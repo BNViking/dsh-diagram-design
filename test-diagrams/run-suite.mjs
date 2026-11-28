@@ -295,9 +295,9 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
     })
   }
 
-  const EXPECTED = ['diagram-setup', 'diagram-doctor', 'diagram-check', 'diagram-verify',
-    'diagram-export', 'diagram-import', 'diagram-profile']
-  record('commands', 'registers all seven commands', EXPECTED.every(name => definitions.some(item => item.name === name)),
+  const EXPECTED = ['diagram-setup', 'diagram-doctor', 'diagram-list', 'diagram-check', 'diagram-verify',
+    'diagram-export', 'diagram-md', 'diagram-import', 'diagram-profile']
+  record('commands', 'registers every documented command', EXPECTED.every(name => definitions.some(item => item.name === name)),
     definitions.map(item => `/${item.name}`).join(' '))
 
   const doctor = await invoke('diagram-doctor')
@@ -356,6 +356,31 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   record('commands', '/diagram-export --all writes one file per diagram',
     exportAll?.kind === 'success' && written.length >= 3, `${written.length} файлов`)
   for (const name of written) await rm(join(here, name), { force: true })
+
+  // Markdown for Obsidian: an embed by default, inline SVG on request.
+  const viking = join(here, 'viking-flowchart.html')
+  const mdPath = join(here, 'viking-flowchart.md')
+  const svgPath = join(here, 'viking-flowchart.svg')
+
+  const embed = await invoke('diagram-md', `${viking} --obsidian`)
+  const embedText = await readFile(mdPath, 'utf8').catch(() => '')
+  record('commands', '/diagram-md --obsidian writes an embed plus the svg',
+    embed?.kind === 'success' && embedText.includes('![[viking-flowchart.svg]]'), tail(embedText, 80))
+
+  const inline = await invoke('diagram-md', `${viking} --inline`)
+  const inlineText = await readFile(mdPath, 'utf8').catch(() => '')
+  record('commands', '/diagram-md --inline puts the svg into the note',
+    inline?.kind === 'success' && inlineText.includes('<svg') && inlineText.includes('</svg>'),
+    `${Math.round(inlineText.length / 1024)} KB заметки`)
+
+  const plain = await invoke('diagram-md', viking)
+  const plainText = await readFile(mdPath, 'utf8').catch(() => '')
+  record('commands', '/diagram-md defaults to a portable image link',
+    plain?.kind === 'success' && plainText.includes('![', ) && plainText.includes('](viking-flowchart.svg)'),
+    tail(plainText.split('\n')[2] ?? '', 80))
+
+  await rm(mdPath, { force: true })
+  await rm(svgPath, { force: true })
 }
 
 // ---------------------------------------------------------------------------

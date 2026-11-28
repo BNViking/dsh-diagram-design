@@ -55,7 +55,7 @@ export function apply(ctx, config = {}) {
   if (prompt?.context) {
     // One line of guidance is cheap and makes the inline layer reachable: the
     // model only pastes an SVG into a fence if it knows the fence is rendered.
-    const HINT = 'diagram-design: чтобы показать диаграмму прямо в чате, вставь её <svg> в блок ```diagram — он отрисуется инлайн.'
+    const HINT = 'diagram-design: чтобы показать диаграмму прямо в чате, вставь её <svg> в блок ```diagram; для Markdown и Obsidian есть /diagram-md.'
     ctx.effect(() => prompt.context({
       name: 'diagram-design-provisioning',
       order: 900,

@@ -46,6 +46,21 @@ full editorial). На выходе — один самодостаточный `
 события, `javascript:` или внешняя картинка — блок остаётся кодом, а не становится разметкой.
 Любой другой язык лента рендерит как раньше.
 
+### Markdown и Obsidian
+
+Obsidian не рисует ни `<svg>` внутри блока кода, ни `.html`-файл. Поэтому диаграмма попадает в
+заметку как картинка или как SVG прямо в тексте:
+
+```text
+/diagram-md docs/flow.html              # + flow.svg и flow.md с ![](flow.svg)
+/diagram-md docs/flow.html --obsidian   # + ![[flow.svg]] — эмбед внутри vault
+/diagram-md docs/flow.html --inline     # SVG внутри .md, заметка самодостаточна
+```
+
+Ссылочный вариант удобнее для vault: SVG остаётся отдельным файлом, Obsidian его кэширует, а
+заметка остаётся читаемой. `--inline` годится, когда нужен один переносимый файл. Для тёмной темы
+берите `-dark`-вариант диаграммы — цвета в SVG свои, тема Obsidian на них не влияет.
+
 ## Установка
 
 Один шаг — **Plugins → Add plugin**, спека:
@@ -84,6 +99,7 @@ github:BNViking/dsh-diagram-design#v1.0.0
 | `/diagram-check <file.html>` | апстримный `self_check.py` |
 | `/diagram-verify <file.html>` | апстримный `verify_geometry.py` (сетка 4px) |
 | `/diagram-export <file.html> [--png\|--pdf] [--scale=N]` | по умолчанию SVG |
+| `/diagram-md <file.html…> [--obsidian\|--inline]` | Markdown для заметки: сайдкар SVG + ссылка |
 | `/diagram-import <file>` | draw.io / Mermaid / Excalidraw / PlantUML → IR |
 | `/diagram-list [dir]` | найти диаграммы проекта: путь, размер, дата, заголовок |
 | `/diagram-profile [list\|use <slug>]` | бренд-профили |
@@ -162,6 +178,21 @@ While the fence is still streaming the plain code block stays; a body containing
 event handler, `javascript:` or an external image stays a code block instead of becoming markup.
 Every other language renders as before.
 
+### Markdown and Obsidian
+
+Obsidian renders neither an `<svg>` inside a code block nor an `.html` file. A diagram therefore
+reaches a note as an image or as inline SVG:
+
+```text
+/diagram-md docs/flow.html              # writes flow.svg and flow.md with ![](flow.svg)
+/diagram-md docs/flow.html --obsidian   # writes ![[flow.svg]] — an embed inside the vault
+/diagram-md docs/flow.html --inline     # SVG inside the .md, a self-contained note
+```
+
+The linked form suits a vault: the SVG stays a separate file, Obsidian caches it, and the note stays
+readable. `--inline` is for one portable file. Use the `-dark` diagram variant for a dark theme —
+the colours live in the SVG, so the Obsidian theme cannot change them.
+
 ## Installation
 
 One step — **Plugins → Add plugin** with:
@@ -200,6 +231,7 @@ Everything lives outside the package, so upgrades never touch it:
 | `/diagram-check <file.html>` | upstream `self_check.py` |
 | `/diagram-verify <file.html>` | upstream `verify_geometry.py` (4px grid) |
 | `/diagram-export <file.html> [--png\|--pdf] [--scale=N]` | SVG by default |
+| `/diagram-md <file.html…> [--obsidian\|--inline]` | Markdown for a note: SVG sidecar plus a link |
 | `/diagram-import <file>` | draw.io / Mermaid / Excalidraw / PlantUML → IR |
 | `/diagram-list [dir]` | list the project's diagrams: path, size, date, title |
 | `/diagram-profile [list\|use <slug>]` | brand profiles |

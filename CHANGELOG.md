@@ -10,6 +10,18 @@
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-11-28
+
+### Добавлено
+
+- **`/diagram-md` — диаграмма в Markdown для Obsidian.** Obsidian не рисует ни `<svg>` внутри
+  блока кода, ни `.html`-файл, поэтому команда выгружает сайдкар `.svg` и пишет рядом `.md`:
+  ссылку `![](….svg)` по умолчанию, эмбед `![[….svg]]` с `--obsidian`, SVG прямо в заметке с
+  `--inline`. Работает по одному файлу, по нескольким, по каталогу и по `--all`.
+- Подсказка модели упоминает `/diagram-md` рядом с инлайн-блоком.
+
+## [1.1.1] — 2026-11-28
+
 ## [1.1.1] — 2026-11-28
 
 ### Исправлено
@@ -102,6 +114,16 @@
 
 ## English summary
 
+**1.2.0 (2026-11-28)** — `/diagram-md`: a diagram now reaches a Markdown note, which matters
+because Obsidian renders neither an `<svg>` inside a code block nor an `.html` file. The command
+exports the `.svg` sidecar and writes a `.md` beside it — an `![](….svg)` link by default, an
+`![[….svg]]` vault embed with `--obsidian`, or the SVG inline with `--inline` — for one file, many,
+a directory, or `--all`.
+**1.1.1 (2026-11-28)** — the fence layer crashed on first render and a crashed layer is replaced
+by its own `children`, i.e. the code block the user kept seeing: the plugin-side React table does
+not guarantee hooks. The component now uses `createElement` only and treats a fence as complete
+when its closing `</svg>` arrived. The client test fails on any React property besides
+`createElement`.
 **1.1.0 (2026-11-28)** — inline preview: a `diagram` fence containing an `<svg>` now renders in
 the chat feed through a client-side layer on `conversation.chat.markdown.fence`, with streaming
 falling back to the code block and unsafe bodies (script, event handler, `javascript:`, external

@@ -35,6 +35,13 @@
 обработчиком события, `javascript:` или внешней картинкой остаётся кодом — оно не превращается
 в разметку.
 
+## Markdown и Obsidian
+
+Obsidian не рисует `<svg>` в блоке кода и не показывает `.html`-файл, поэтому диаграмма попадает
+в заметку как картинка или как SVG в тексте: `/diagram-md <file.html> [--obsidian|--inline]`.
+По умолчанию рядом с диаграммой появляются `.svg` и `.md` со ссылкой `![](….svg)`; `--obsidian`
+пишет эмбед `![[….svg]]` для vault, `--inline` кладёт SVG прямо в заметку.
+
 ## Команды
 
 `/diagram-setup`, `/diagram-doctor`, `/diagram-check`, `/diagram-verify`, `/diagram-export`,
@@ -108,6 +115,13 @@ A fenced block tagged `diagram` whose body contains an `<svg>` renders straight 
 no file to open. While the fence is still streaming the plain code block stays; a body containing
 `<script>`, an event handler, `javascript:` or an external image stays a code block instead of
 becoming markup.
+
+## Markdown and Obsidian
+
+Obsidian renders neither an `<svg>` inside a code block nor an `.html` file, so a diagram reaches a
+note as an image or as inline SVG: `/diagram-md <file.html> [--obsidian|--inline]`. By default the
+`.svg` and a `.md` with `![](….svg)` appear beside the diagram; `--obsidian` writes a
+`![[….svg]]` embed for a vault, `--inline` puts the SVG into the note itself.
 
 ## Commands
 
