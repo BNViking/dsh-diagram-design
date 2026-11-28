@@ -14,6 +14,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { runInNewContext } from 'node:vm'
 
 import { run } from '../lib/python.mjs'
 import { scriptsDir, skillDir, venvPython } from '../lib/paths.mjs'
@@ -355,6 +356,63 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   record('commands', '/diagram-export --all writes one file per diagram',
     exportAll?.kind === 'success' && written.length >= 3, `${written.length} файлов`)
   for (const name of written) await rm(join(here, name), { force: true })
+}
+
+// ---------------------------------------------------------------------------
+// 6c. Client half: the fence layer, loaded exactly as the page loads it.
+// The module is not an ES module — it registers into window.__ModuleLoader__ —
+// so it runs in a vm context with a stub loader and a stub React.
+// ---------------------------------------------------------------------------
+{
+  const source = await readFile(join(here, '..', 'client.js'), 'utf8')
+  const fakeReact = {
+    createElement: (type, props, ...children) => ({ type, props: props ?? {}, children }),
+    useMemo: compute => compute(),
+  }
+  let factory
+  const sandbox = { window: { __ModuleLoader__: { load: registration => { factory = registration.factory } } } }
+  runInNewContext(source, sandbox)
+
+  record('client', 'registers a loader factory', typeof factory === 'function')
+  const app = factory(name => {
+    if (name === 'react') return fakeReact
+    throw new Error(`unexpected require(${name})`)
+  })
+  const registered = []
+  const fakeCtx = {
+    slots: {
+      inject: (slotName, callback) => callback(),
+      register: (options, component) => {
+        registered.push({ options, component })
+        return () => {}
+      },
+    },
+  }
+  app.inject.forEach(name => { if (name !== 'slots') throw new Error(`unexpected inject ${name}`) })
+  app.apply(fakeCtx)
+
+  const entry = registered[0]
+  record('client', 'occupies the fence slot for the diagram key',
+    entry?.options?.name === 'conversation.chat.markdown.fence' && entry?.options?.key === 'diagram',
+    `${entry?.options?.name} · key=${entry?.options?.key} · order=${entry?.options?.order}`)
+
+  const render = props => entry.component({ streaming: false, children: 'CODE', ...props })
+  const safe = render({ code: '<svg viewBox="0 0 10 10"><rect width="10" height="10"/></svg>' })
+  record('client', 'a safe svg becomes a figure', safe?.type === 'figure', safe?.type ?? 'нет')
+  record('client', 'the code block is replaced, not nested twice',
+    safe?.type === 'figure' && safe.children.every(child => child?.type !== 'CODE'))
+
+  const streaming = render({ streaming: true, code: '<svg viewBox="0 0 10 10"></svg>' })
+  record('client', 'a streaming fence keeps the code block', streaming === 'CODE')
+
+  const scripted = render({ code: '<svg><script>alert(1)</script></svg>' })
+  record('client', 'a script body falls back to code', scripted === 'CODE')
+  const handlery = render({ code: '<svg><rect onload="x()"/></svg>' })
+  record('client', 'an event handler falls back to code', handlery === 'CODE')
+  const remote = render({ code: '<svg><image href="https://example.com/a.png"/></svg>' })
+  record('client', 'an external image falls back to code', remote === 'CODE')
+  const fragment = render({ code: '<svg><use xlink:href="#local"/></svg>' })
+  record('client', 'a local reference still renders', fragment?.type === 'figure')
 }
 
 const groups = [...new Set(results.map(item => item.group))]
