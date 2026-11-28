@@ -1,0 +1,40 @@
+{
+  "upstream": {
+    "repo": "cathrynlavery/diagram-design",
+    "commit": "795eec47fd376e5dda0b9e056a49520060cd2f13",
+    "date": "2026-11-26",
+    "license": "MIT",
+    "author": "Cathryn Lavery (LittleMight)",
+    "skillPath": "skills/diagram-design",
+    "skillVersion": "2.6",
+    "tarball": "https://codeload.github.com/cathrynlavery/diagram-design/tar.gz/795eec47fd376e5dda0b9e056a49520060cd2f13",
+    "tarballBytes": 23671328,
+    "tarballSha256": "e7ca14a49a07a599fe11562428762ac8c2060f3e32e5b2930be78b6e5353b58e",
+    "expectedFiles": 326,
+    "scripts": [
+      "drawio_extract.py",
+      "excalidraw_extract.py",
+      "export_pdf.py",
+      "export_png.py",
+      "export_svg.py",
+      "mermaid_extract.py",
+      "plantuml_extract.py",
+      "self_check.py",
+      "verify_geometry.py"
+    ]
+  },
+  "dependencies": {
+    "playwright": "1.60.0",
+    "chromiumRevision": "1223"
+  },
+  "layout": {
+    "root": "diagram-design",
+    "skillsDir": "skills",
+    "skillDir": "skills/diagram-design",
+    "venvDir": "venv",
+    "binDir": "bin",
+    "cacheDir": "cache",
+    "logsDir": "logs",
+    "state": "state.json"
+  }
+}

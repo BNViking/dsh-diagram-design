@@ -1,0 +1,51 @@
+{
+  "name": "dsh-diagram-design",
+  "version": "1.0.0",
+  "description": "Unofficial self-provisioning bundle that brings the upstream diagram-design agent skill into DeepSeek Harness",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "manifest.json",
+    "lib/",
+    "scripts/",
+    "locale/",
+    "docs/",
+    "icon.svg",
+    "NOTICE",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "setup": "node scripts/setup.mjs"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-skill",
+    "diagram",
+    "diagram-design"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BNViking/dsh-diagram-design.git"
+  }
+}

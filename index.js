@@ -1,0 +1,86 @@
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import { binDir } from './lib/paths.mjs'
+import { registerCommands } from './lib/commands.mjs'
+import { loadManifest, provision, readState, shouldRetryNow, skillPresent, statusLine } from './lib/provision.mjs'
+
+export const inject = ['commands']
+
+/**
+ * Make `python3` resolve for every shell this process spawns.
+ *
+ * The upstream skill documents its scripts as `python3 …`, and on Windows that
+ * name is a Microsoft Store stub that exits 9009. Prepending our own directory
+ * shadows the stub for child processes without touching the user's PATH, the
+ * registry, or a single byte of upstream.
+ */
+function prependShimToPath() {
+  const dir = binDir()
+  if (!existsSync(dir)) return
+  const current = process.env.PATH ?? ''
+  const parts = current.split(path.delimiter)
+  if (parts.some(part => part && path.resolve(part) === path.resolve(dir))) return
+  process.env.PATH = `${dir}${path.delimiter}${current}`
+}
+
+export function apply(ctx, config = {}) {
+  const autoProvision = config.autoProvision !== false
+  const allowBrowser = config.browser !== 'skip'
+  const log = line => {
+    try {
+      ctx.logger?.info?.(`diagram-design: ${line}`)
+    } catch {
+      // Logging must never break activation.
+    }
+  }
+
+  prependShimToPath()
+  registerCommands(ctx, config)
+
+  let status = { line: '' }
+  const prompt = ctx.get('systemPrompt')
+  if (prompt?.context) {
+    ctx.effect(() => prompt.context({
+      name: 'diagram-design-provisioning',
+      order: 900,
+      text: () => status.line,
+    }))
+  }
+
+  const refresh = async () => {
+    status = { line: statusLine(await readState()) }
+  }
+  void refresh()
+
+  if (!autoProvision) {
+    log('auto provisioning disabled by config')
+    return
+  }
+
+  void (async () => {
+    try {
+      const manifest = await loadManifest()
+      const state = await readState()
+      const firstInstall = !skillPresent()
+      if (!firstInstall && state?.commit === manifest.upstream.commit) {
+        log(`up to date at ${manifest.upstream.commit.slice(0, 7)}`)
+        return
+      }
+      if (!shouldRetryNow(state)) {
+        log('a recent provisioning attempt failed; waiting before the next automatic retry')
+        await refresh()
+        return
+      }
+      log(firstInstall ? 'first install: provisioning in the background' : 'pin drift: re-provisioning')
+      const result = await provision({ reason: 'activation', allowBrowser, log })
+      for (const warning of result.warnings) log(`warning: ${warning}`)
+      for (const error of result.errors) log(`error: ${error}`)
+      prependShimToPath()
+      await refresh()
+      log(result.ok ? 'provisioning finished' : 'provisioning finished with errors')
+    } catch (error) {
+      log(`provisioning crashed: ${String(error?.message ?? error)}`)
+      await refresh()
+    }
+  })()
+}

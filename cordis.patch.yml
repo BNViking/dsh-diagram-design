@@ -1,0 +1,19 @@
+# Two rows: our own Host plugin (commands, PATH shim, self-provisioning) and an
+# isolated skill root for the fetched upstream skill. The upstream skill is NOT
+# packaged here: apply() downloads it at a pinned commit into the root below,
+# and the provider watches that path, so the skill appears without a restart.
+- insert:
+    - id: dsh-diagram-design
+      name: 'dsh-diagram-design'
+      config:
+        autoProvision: true
+        browser: auto
+
+    - id: diagram-design-skill-root
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: diagram-design
+        includeDefaultRoots: false
+        watch: true
+        customSkillDirs:
+          - !!js "(((process.env.DSH_HOME && process.env.DSH_HOME.trim()) || (((process.env.USERPROFILE && process.env.USERPROFILE.trim()) || ((process.env.HOMEDRIVE || '') + (process.env.HOMEPATH || '')) || process.env.HOME || '') + '/.dsh')) + '/diagram-design/skills')"

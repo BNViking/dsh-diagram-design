@@ -1,0 +1,37 @@
+dsh-diagram-design
+==================
+
+Unofficial installer for the diagram-design agent skill in DeepSeek Harness.
+
+The skill itself is not part of this package. It is fetched at install time
+from the upstream repository, pinned by commit:
+
+  repository: https://github.com/cathrynlavery/diagram-design
+  commit:     795eec47fd376e5dda0b9e056a49520060cd2f13 (2026-11-26)
+  skill path: skills/diagram-design
+  version:    2.6
+  license:    MIT
+  copyright:  Cathryn Lavery (LittleMight)
+
+The tarball is verified against SHA-256 before anything is unpacked:
+
+  e7ca14a49a07a599fe11562428762ac8c2060f3e32e5b2930be78b6e5353b58e
+
+No file from that repository is stored in this repository or redistributed in
+this package.
+
+The code in this repository (bundle manifest, loader patch, provisioning
+scripts, commands, documentation, icon) is MIT licensed; see LICENSE.
+
+Status
+------
+
+This project is NOT affiliated with, endorsed by, or maintained by LittleMight
+or Cathryn Lavery. Official builds of diagram-design come only from its own
+repository. The names "diagram-design" and "Diagram Design" are used here only
+to describe which upstream skill this installer fetches.
+
+Third-party runtime dependencies, installed on the user's machine and not
+redistributed here:
+
+  Playwright (Apache-2.0) and a Chromium build (BSD-style)

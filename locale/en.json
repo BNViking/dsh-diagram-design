@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Diagram Design",
+    "description": "Self-provisioning bundle for the upstream diagram-design agent skill: 52 editorial diagram types as self-contained HTML and SVG, draw.io / Mermaid / Excalidraw / PlantUML import, and SVG / PNG / PDF export. Unofficial; the skill itself is fetched from cathrynlavery/diagram-design at a pinned commit.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  verify:
+    # Windows is not optional here: the whole point of the bundle is surviving a
+    # `python3` that is a Store stub and a `python` without pip.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: gates
+        run: node scripts/verify.mjs
+      - name: provisioning plan (no writes)
+        run: node scripts/setup.mjs --dry-run

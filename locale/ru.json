@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Diagram Design",
+    "description": "Самоустанавливающийся бандл для агентского скилла diagram-design: 52 редакционных типа диаграмм в виде самодостаточного HTML и SVG, импорт draw.io / Mermaid / Excalidraw / PlantUML и экспорт SVG / PNG / PDF. Неофициально; сам скилл скачивается из cathrynlavery/diagram-design по зафиксированному коммиту.",
+    "detail": "docs/DETAIL.md"
+  }
+}
