@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url'
 
 import { run } from '../lib/python.mjs'
 import { scriptsDir, skillDir, venvPython } from '../lib/paths.mjs'
+import { registerCommands } from '../lib/commands.mjs'
 
 const here = fileURLToPath(new URL('.', import.meta.url))
 const ASSETS = join(skillDir(), 'assets')
@@ -267,6 +268,76 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
 // ---------------------------------------------------------------------------
 // 7. Report
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// 6b. Command handlers: registered definitions invoked with a stub context.
+// This is the only way to exercise /diagram-* without a human typing them.
+// ---------------------------------------------------------------------------
+{
+  const definitions = []
+  const stub = {
+    effect: callback => { callback(); return () => {} },
+    commands: { register: definition => { definitions.push(definition); return () => {} } },
+    get: () => undefined,
+    logger: { info() {}, warn() {} },
+  }
+  registerCommands(stub, {})
+
+  const invoke = async (name, rawInput = '') => {
+    const definition = definitions.find(item => item.name === name)
+    if (!definition) return undefined
+    return definition.handler({
+      commandId: 'test',
+      agent: { id: 'stub' },
+      rawInput,
+      attachments: [],
+      signal: new AbortController().signal,
+    })
+  }
+
+  const EXPECTED = ['diagram-setup', 'diagram-doctor', 'diagram-check', 'diagram-verify',
+    'diagram-export', 'diagram-import', 'diagram-profile']
+  record('commands', 'registers all seven commands', EXPECTED.every(name => definitions.some(item => item.name === name)),
+    definitions.map(item => `/${item.name}`).join(' '))
+
+  const doctor = await invoke('diagram-doctor')
+  record('commands', '/diagram-doctor reports state', doctor?.kind === 'success' && /upstream:/.test(doctor.text ?? ''),
+    tail(doctor?.text ?? '', 120))
+
+  const check = await invoke('diagram-check', join(ASSETS, 'example-flowchart.html'))
+  record('commands', '/diagram-check runs self_check', check?.kind === 'success' && /OK/.test(check.text ?? ''),
+    tail(check?.text ?? '', 120))
+
+  const verify = await invoke('diagram-verify', join(ASSETS, 'example-flowchart.html'))
+  record('commands', '/diagram-verify runs verify_geometry', verify?.kind === 'success',
+    tail(verify?.text ?? '', 120))
+
+  const exportTarget = join(exportDir, 'via-command.svg')
+  const exported = await invoke('diagram-export', `${join(ASSETS, 'example-flowchart.html')} --svg`)
+  const exportedInfo = await stat(join(ASSETS, 'example-flowchart.svg')).catch(() => undefined)
+  record('commands', '/diagram-export produces a file', exported?.kind === 'success' && exportedInfo !== undefined,
+    exportedInfo ? `${Math.round(exportedInfo.size / 1024)} KB рядом с исходником` : tail(exported?.text ?? '', 120))
+  if (exportedInfo) await rm(join(ASSETS, 'example-flowchart.svg'), { force: true })
+  void exportTarget
+
+  const imported = await invoke('diagram-import', join(FIXTURES, 'simple.mmd'))
+  record('commands', '/diagram-import routes by extension', imported?.kind === 'success',
+    tail(imported?.text ?? '', 120))
+
+  const profile = await invoke('diagram-profile', 'list')
+  record('commands', '/diagram-profile list answers', profile?.kind === 'success' && /каталог:/.test(profile.text ?? ''),
+    tail(profile?.text ?? '', 120))
+
+  const noArg = await invoke('diagram-check', '')
+  record('commands', '/diagram-check without a file is an error', noArg?.kind === 'error', tail(noArg?.text ?? '', 120))
+
+  const badExt = await invoke('diagram-import', join(FIXTURES, 'broken-no-title.html'))
+  record('commands', '/diagram-import rejects an unknown extension', badExt?.kind === 'error', tail(badExt?.text ?? '', 120))
+
+  const unknownExport = await invoke('diagram-export', join(FIXTURES, 'missing-target.html'))
+  record('commands', '/diagram-export fails on a missing file', unknownExport?.kind === 'error',
+    tail(unknownExport?.text ?? '', 120))
+}
+
 const groups = [...new Set(results.map(item => item.group))]
 const summary = groups.map(group => {
   const items = results.filter(item => item.group === group)

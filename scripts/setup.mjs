@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { existsSync } from 'node:fs'
 import { rm, stat } from 'node:fs/promises'
-import { binDir, cacheDir, profilesDir, rootDir, skillDir, statePath, venvDir } from '../lib/paths.mjs'
+import { binDir, cacheDir, profilesDir, rootDir, skillDir, skillsDir, statePath, venvDir } from '../lib/paths.mjs'
 import { provision, readState } from '../lib/provision.mjs'
 
 const argv = process.argv.slice(2)
@@ -31,7 +31,7 @@ This CLI exists for diagnosis, offline installs and forced re-provisioning.`)
 }
 
 async function uninstall() {
-  const targets = [skillDir(), venvDir(), binDir(), cacheDir(), statePath()]
+  const targets = [skillDir(), skillsDir(), venvDir(), binDir(), cacheDir(), statePath()]
   const removed = []
   for (const target of targets) {
     if (!existsSync(target)) continue
