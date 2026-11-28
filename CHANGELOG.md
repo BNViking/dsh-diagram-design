@@ -10,6 +10,16 @@
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-11-28
+
+### Добавлено
+
+- **`/diagram-md --out <папка>`** — оба результата (`.svg` и `.md`) пишутся сразу в указанный
+  каталог, а не рядом с исходником. Это убирает ручное копирование, когда заметки живут в vault с
+  картинками в `assets/`. Поддерживаются обе формы флага: `--out dir` и `--out=dir`.
+- Защита от совпадения имён: если в одну папку пришли бы два файла с одинаковым стемом, команда
+  отказывается и называет оба источника, вместо того чтобы молча перезаписать один другим.
+
 ## [1.2.2] — 2026-11-28
 
 ### Исправлено
@@ -127,6 +137,11 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.3.0 (2026-11-28)** — `/diagram-md --out <dir>` writes both the `.svg` and the `.md` into one
+folder instead of beside the source, so a diagram lands straight in a vault's `assets/`. Both flag
+forms are accepted. A batch that would put two files with the same stem into that folder is refused
+with both sources named, rather than silently overwriting one.
 
 **1.2.2 (2026-11-28)** — two reasons an inline diagram misbehaved in a note. Blank lines inside the
 SVG ended the Markdown HTML block, so Obsidian spilled the rest of the file as text; `--inline` now

@@ -55,11 +55,16 @@ Obsidian не рисует ни `<svg>` внутри блока кода, ни `
 /diagram-md docs/flow.html              # + flow.svg и flow.md с ![](flow.svg)
 /diagram-md docs/flow.html --obsidian   # + ![[flow.svg]] — эмбед внутри vault
 /diagram-md docs/flow.html --inline     # SVG внутри .md, заметка самодостаточна
+/diagram-md docs/flow.html --obsidian --out assets   # оба файла сразу в папку vault
 ```
 
 Ссылочный вариант удобнее для vault: SVG остаётся отдельным файлом, Obsidian его кэширует, а
 заметка остаётся читаемой. `--inline` годится, когда нужен один переносимый файл. Для тёмной темы
 берите `-dark`-вариант диаграммы — цвета в SVG свои, тема Obsidian на них не влияет.
+
+`--out <папка>` пишет `.svg` и `.md` туда, а не рядом с исходником, — так диаграмма сразу попадает
+в `assets/` вашего vault без ручного копирования. Если в одну папку пришли бы два файла с
+одинаковым именем, команда откажется и назовёт их.
 
 ## Установка
 
@@ -187,11 +192,16 @@ reaches a note as an image or as inline SVG:
 /diagram-md docs/flow.html              # writes flow.svg and flow.md with ![](flow.svg)
 /diagram-md docs/flow.html --obsidian   # writes ![[flow.svg]] — an embed inside the vault
 /diagram-md docs/flow.html --inline     # SVG inside the .md, a self-contained note
+/diagram-md docs/flow.html --obsidian --out assets   # both files straight into a vault folder
 ```
 
 The linked form suits a vault: the SVG stays a separate file, Obsidian caches it, and the note stays
 readable. `--inline` is for one portable file. Use the `-dark` diagram variant for a dark theme —
 the colours live in the SVG, so the Obsidian theme cannot change them.
+
+`--out <dir>` writes the `.svg` and the `.md` there instead of beside the source, so a diagram lands
+directly in a vault's `assets/` with no manual copying. If two files would collide under one name in
+that folder, the command refuses and names them.
 
 ## Installation
 

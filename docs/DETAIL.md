@@ -41,6 +41,8 @@ Obsidian не рисует `<svg>` в блоке кода и не показыв
 в заметку как картинка или как SVG в тексте: `/diagram-md <file.html> [--obsidian|--inline]`.
 По умолчанию рядом с диаграммой появляются `.svg` и `.md` со ссылкой `![](….svg)`; `--obsidian`
 пишет эмбед `![[….svg]]` для vault, `--inline` кладёт SVG прямо в заметку.
+`--out <папка>` направляет оба файла в указанный каталог — удобно, когда vault держит картинки в
+`assets/`.
 
 ## Команды
 
@@ -122,6 +124,7 @@ Obsidian renders neither an `<svg>` inside a code block nor an `.html` file, so 
 note as an image or as inline SVG: `/diagram-md <file.html> [--obsidian|--inline]`. By default the
 `.svg` and a `.md` with `![](….svg)` appear beside the diagram; `--obsidian` writes a
 `![[….svg]]` embed for a vault, `--inline` puts the SVG into the note itself.
+`--out <dir>` sends both files to that directory — handy when a vault keeps images in `assets/`.
 
 ## Commands
 

@@ -399,6 +399,16 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
 
   await rm(mdPath, { force: true })
   await rm(svgPath, { force: true })
+
+  // --out: both artefacts into one folder, which is how a vault consumes them.
+  const outDir = join(here, 'out-test')
+  const toFolder = await invoke('diagram-md', `${viking} --obsidian --out ${outDir}`)
+  const outMd = await readFile(join(outDir, 'viking-flowchart.md'), 'utf8').catch(() => '')
+  const outSvg = await stat(join(outDir, 'viking-flowchart.svg')).catch(() => undefined)
+  record('commands', '/diagram-md --out puts the note and its image in one folder',
+    toFolder?.kind === 'success' && outMd.includes('![[viking-flowchart.svg]]') && outSvg !== undefined,
+    `${(outMd.split('\n').find(line => line.includes('[[')) ?? '').trim()}`)
+  await rm(outDir, { recursive: true, force: true })
 }
 
 // ---------------------------------------------------------------------------
