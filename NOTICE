@@ -21,7 +21,11 @@ No file from that repository is stored in this repository or redistributed in
 this package.
 
 The code in this repository (bundle manifest, loader patch, provisioning
-scripts, commands, documentation, icon) is MIT licensed; see LICENSE.
+scripts, commands, documentation) is MIT licensed; see LICENSE.
+
+The plugin icon (icon.svg) is the author's own artwork, derived from the
+author's own emblem. It is not taken from, based on, or related to upstream
+diagram-design artwork, and it grants no rights to that emblem.
 
 Status
 ------
