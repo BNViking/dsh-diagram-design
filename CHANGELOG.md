@@ -10,7 +10,36 @@
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-11-28
+
+### Добавлено
+
+- **Инлайн-предпросмотр.** Markdown-блок с языком `diagram` теперь рисуется в ленте чата, а не
+  показывается кодом: клиентский слой на слоте `conversation.chat.markdown.fence`. Пока блок
+  печатается, виден обычный код; тело с `<script>`, обработчиком события, `javascript:` или
+  внешней картинкой остаётся кодом вместо разметки.
+- `/diagram-list` — найти диаграммы проекта: путь, размер, дата, заголовок.
+- `/diagram-check`, `/diagram-verify` и `/diagram-export` работают по нескольким файлам, каталогу
+  или `--all`, а не только по одному файлу.
+- `setup.mjs --check-upstream` — показать, насколько пин отстал от HEAD апстрима, и что изменилось
+  внутри `skills/diagram-design`.
+- `setup.mjs --print-path` — каталог шима и готовые строки для `PATH`, если скрипты запускают руками.
+- Строка подсказки в контексте модели: как показать диаграмму инлайн через блок `diagram`.
+
+### Исправлено
+
+- CLI завершался аварийно (`libuv async.c assertion`) сразу после сетевого запроса: `process.exit`
+  убивал процесс под закрывающимся `fetch`. Теперь выставляется `exitCode`.
+- `--all` больше не подхватывает намеренно сломанные фикстуры тестов — они не диаграммы проекта.
+- `provision.log` больше не растёт без предела: при превышении 256 КБ остаются последние 128 КБ.
+
+### Изменилось в документации
+
+- README и страница плагина: раздел про инлайн-предпросмотр, новые команды и флаги, превью в
+  палитре бренда (светлая и тёмная схемы).
+
 ## [1.0.0] — 2026-11-28
+
 
 Первый релиз.
 
@@ -55,6 +84,15 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.1.0 (2026-11-28)** — inline preview: a `diagram` fence containing an `<svg>` now renders in
+the chat feed through a client-side layer on `conversation.chat.markdown.fence`, with streaming
+falling back to the code block and unsafe bodies (script, event handler, `javascript:`, external
+image) staying code. Adds `/diagram-list`, batch mode for check/verify/export (several files, a
+directory, or `--all`), `setup.mjs --check-upstream` and `--print-path`, and one line of model
+guidance about the fence. Fixes a `libuv` assertion when the CLI exited right after a network
+request, stops `--all` from scanning deliberately broken test fixtures, and bounds
+`provision.log` at 256 KB.
 
 **1.0.0 (2026-11-28)** — first release. A two-row bundle (command plugin plus an isolated
 filesystem skill provider rooted at `<DSH_HOME>/diagram-design/skills`) that provisions itself on

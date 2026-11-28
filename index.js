@@ -53,10 +53,13 @@ export function apply(ctx, config = {}) {
   let status = { line: '' }
   const prompt = ctx.get('systemPrompt')
   if (prompt?.context) {
+    // One line of guidance is cheap and makes the inline layer reachable: the
+    // model only pastes an SVG into a fence if it knows the fence is rendered.
+    const HINT = 'diagram-design: чтобы показать диаграмму прямо в чате, вставь её <svg> в блок ```diagram — он отрисуется инлайн.'
     ctx.effect(() => prompt.context({
       name: 'diagram-design-provisioning',
       order: 900,
-      text: () => status.line,
+      text: () => (status.line ? `${status.line}\n${HINT}` : HINT),
     }))
   }
 

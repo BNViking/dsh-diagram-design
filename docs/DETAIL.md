@@ -28,10 +28,20 @@
 Отсутствующий каталог скилла не требует перезапуска: провайдер следит за целевым путём, поэтому
 навык попадает в каталог сразу после появления файлов.
 
+## Инлайн-предпросмотр
+
+Блок кода с языком `diagram`, внутри которого лежит `<svg>`, рисуется прямо в ленте чата:
+открывать файл не нужно. Пока блок печатается, виден обычный код; тело с `<script>`,
+обработчиком события, `javascript:` или внешней картинкой остаётся кодом — оно не превращается
+в разметку.
+
 ## Команды
 
 `/diagram-setup`, `/diagram-doctor`, `/diagram-check`, `/diagram-verify`, `/diagram-export`,
 `/diagram-import`, `/diagram-profile`.
+
+`/diagram-check`, `/diagram-verify` и `/diagram-export` принимают несколько файлов, каталог или
+`--all`; `/diagram-list` показывает диаграммы проекта.
 
 ## Настройки
 
@@ -92,10 +102,20 @@ skill is missing or the pinned commit changed, runs:
 A missing skill root does not need a restart: the skill provider watches the target directory, so
 the skill enters the catalogue as soon as the files exist.
 
+## Inline preview
+
+A fenced block tagged `diagram` whose body contains an `<svg>` renders straight in the chat feed:
+no file to open. While the fence is still streaming the plain code block stays; a body containing
+`<script>`, an event handler, `javascript:` or an external image stays a code block instead of
+becoming markup.
+
 ## Commands
 
 `/diagram-setup`, `/diagram-doctor`, `/diagram-check`, `/diagram-verify`, `/diagram-export`,
 `/diagram-import`, `/diagram-profile`.
+
+`/diagram-check`, `/diagram-verify` and `/diagram-export` accept several files, a directory or
+`--all`; `/diagram-list` lists the project's diagrams.
 
 ## Configuration
 

@@ -336,6 +336,25 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   const unknownExport = await invoke('diagram-export', join(FIXTURES, 'missing-target.html'))
   record('commands', '/diagram-export fails on a missing file', unknownExport?.kind === 'error',
     tail(unknownExport?.text ?? '', 120))
+
+  // New in 1.1.0: work on a project, not a single file.
+  const listed = await invoke('diagram-list', 'test-diagrams')
+  record('commands', '/diagram-list finds diagrams in a directory',
+    listed?.kind === 'success' && /диаграмм: [1-9]/.test(listed.text ?? ''), tail(listed?.text ?? '', 160))
+
+  const verifyDir = await invoke('diagram-verify', 'test-diagrams')
+  record('commands', '/diagram-verify accepts a directory',
+    verifyDir?.kind === 'success' && /verify_geometry: \d+ ok/.test(verifyDir.text ?? ''), tail(verifyDir?.text ?? '', 160))
+
+  const checkAll = await invoke('diagram-check', '--all')
+  record('commands', '/diagram-check --all skips non-diagram HTML',
+    checkAll?.kind === 'success' && !/broken-no-title/.test(checkAll.text ?? ''), tail(checkAll?.text ?? '', 160))
+
+  const exportAll = await invoke('diagram-export', '--all --svg')
+  const written = (await readdir(here)).filter(name => name.endsWith('.svg'))
+  record('commands', '/diagram-export --all writes one file per diagram',
+    exportAll?.kind === 'success' && written.length >= 3, `${written.length} файлов`)
+  for (const name of written) await rm(join(here, name), { force: true })
 }
 
 const groups = [...new Set(results.map(item => item.group))]

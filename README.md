@@ -1,10 +1,21 @@
 # dsh-diagram-design
 
+[![ci](https://github.com/BNViking/dsh-diagram-design/actions/workflows/ci.yml/badge.svg)](https://github.com/BNViking/dsh-diagram-design/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/BNViking/dsh-diagram-design)](https://github.com/BNViking/dsh-diagram-design/releases)
+![platform](https://img.shields.io/badge/windows%20%7C%20linux-passing-brightgreen)
+
 Русский · [English below](#english)
 
 Неофициальный установщик агентского скилла **diagram-design** для DeepSeek Harness.
 Ставит апстрим, не форкая его: скилл скачивается по зафиксированному коммиту, а репозиторий
 владеет только обвязкой — бандлом, само-провижинингом, командами и починкой Windows-окружения.
+
+| Светлая схема | Тёмная схема |
+|---|---|
+| ![светлая](assets/preview-light.png) | ![тёмная](assets/preview-dark.png) |
+
+Обе диаграммы сгенерированы этим бандлом в бренд-профиле `viking`; `self_check` и
+`verify_geometry` на них — `OK` и 0 замечаний. Одна команда на переключение профиля:
 
 ## Что это даёт
 
@@ -19,6 +30,21 @@ full editorial). На выходе — один самодостаточный `
 - **Экспорт** — SVG из стандартной библиотеки; PNG и PDF через Playwright.
 - **Бренд** — профили в `~/.diagram-design/profiles/<slug>.md`, выбираются маркером
   `.diagram-design` в проекте.
+
+### Инлайн-предпросмотр
+
+Блок кода с языком `diagram`, внутри которого лежит `<svg>`, отрисовывается прямо в ленте
+чата — открывать файл не нужно:
+
+````text
+```diagram Схема входа
+<svg viewBox="0 0 200 80">…</svg>
+```
+````
+
+Пока блок ещё печатается, показывается обычный код; если внутри найдётся `<script>`, обработчик
+события, `javascript:` или внешняя картинка — блок остаётся кодом, а не становится разметкой.
+Любой другой язык лента рендерит как раньше.
 
 ## Установка
 
@@ -59,7 +85,11 @@ github:BNViking/dsh-diagram-design#v1.0.0
 | `/diagram-verify <file.html>` | апстримный `verify_geometry.py` (сетка 4px) |
 | `/diagram-export <file.html> [--png\|--pdf] [--scale=N]` | по умолчанию SVG |
 | `/diagram-import <file>` | draw.io / Mermaid / Excalidraw / PlantUML → IR |
+| `/diagram-list [dir]` | найти диаграммы проекта: путь, размер, дата, заголовок |
 | `/diagram-profile [list\|use <slug>]` | бренд-профили |
+
+`/diagram-check`, `/diagram-verify` и `/diagram-export` принимают несколько файлов, каталог или
+`--all` — то есть работают по проекту, а не по одному файлу.
 
 Рисование диаграммы — обычный язык («сделай flowchart входа в систему»), потому что это работа
 скилла, а не команды.
@@ -72,6 +102,8 @@ node scripts/setup.mjs               # установить сейчас
 node scripts/setup.mjs --pin <sha>   # попробовать другой коммит апстрима
 node scripts/setup.mjs --offline     # только из кэша
 node scripts/setup.mjs --uninstall   # убрать skills/, venv/, bin/, cache/
+node scripts/setup.mjs --print-path  # каталог шима и как прописать PATH вручную
+node scripts/setup.mjs --check-upstream  # насколько пин отстал от апстрима
 ```
 
 CLI не обязателен: он для диагностики и офлайн-установок.
@@ -115,6 +147,21 @@ inline SVG — no build step, no external images.
 - **Brand** — profiles in `~/.diagram-design/profiles/<slug>.md`, selected per project with a
   `.diagram-design` marker.
 
+### Inline preview
+
+A fenced block tagged `diagram` whose body contains an `<svg>` renders straight in the chat
+feed — no file to open:
+
+````text
+```diagram Login flow
+<svg viewBox="0 0 200 80">…</svg>
+```
+````
+
+While the fence is still streaming the plain code block stays; a body containing `<script>`, an
+event handler, `javascript:` or an external image stays a code block instead of becoming markup.
+Every other language renders as before.
+
 ## Installation
 
 One step — **Plugins → Add plugin** with:
@@ -154,7 +201,11 @@ Everything lives outside the package, so upgrades never touch it:
 | `/diagram-verify <file.html>` | upstream `verify_geometry.py` (4px grid) |
 | `/diagram-export <file.html> [--png\|--pdf] [--scale=N]` | SVG by default |
 | `/diagram-import <file>` | draw.io / Mermaid / Excalidraw / PlantUML → IR |
+| `/diagram-list [dir]` | list the project's diagrams: path, size, date, title |
 | `/diagram-profile [list\|use <slug>]` | brand profiles |
+
+`/diagram-check`, `/diagram-verify` and `/diagram-export` accept several files, a directory or
+`--all`, so they work on a project rather than one file at a time.
 
 Drawing a diagram is plain language — "make me a flowchart of the login flow" — because that is
 the skill's job, not a command's.
@@ -167,6 +218,8 @@ node scripts/setup.mjs               # provision now
 node scripts/setup.mjs --pin <sha>   # try a different upstream commit
 node scripts/setup.mjs --offline     # cache only
 node scripts/setup.mjs --uninstall   # remove skills/, venv/, bin/, cache/
+node scripts/setup.mjs --print-path  # shim directory and how to add it to PATH by hand
+node scripts/setup.mjs --check-upstream  # how far the pin lags behind upstream
 ```
 
 The CLI is optional. It exists for diagnosis and offline installs.

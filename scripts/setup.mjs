@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync } from 'node:fs'
-import { rm, stat } from 'node:fs/promises'
+import { readFile, rm, stat } from 'node:fs/promises'
 import { binDir, cacheDir, profilesDir, rootDir, skillDir, skillsDir, statePath, venvDir } from '../lib/paths.mjs'
 import { provision, readState } from '../lib/provision.mjs'
 
@@ -21,6 +21,8 @@ Usage: node scripts/setup.mjs [options]
   --pin <sha>      provision a different upstream commit (records the hash as untrusted)
   --no-browser     skip the Chromium download (PNG/PDF stay unavailable)
   --uninstall      remove skills/, venv/, bin/, cache/, state.json (keeps ~/.diagram-design)
+  --print-path     show the shim directory and how to put it on PATH by hand
+  --check-upstream show how far the pinned commit is behind upstream HEAD (needs network)
   --json           machine-readable report
   --help           this text
 
@@ -44,6 +46,62 @@ async function uninstall() {
     console.log(`kept user data: ${profiles}`)
   }
   console.log(`root remains: ${rootDir()}`)
+}
+
+/** The shim is prepended to the plugin's process PATH; a human shell needs the line. */
+function printPath() {
+  const dir = binDir()
+  const entries = (process.env.PATH ?? '').split(process.platform === 'win32' ? ';' : ':')
+  const present = entries.some(entry => entry && entry.toLowerCase() === dir.toLowerCase())
+  console.log(`shim directory: ${dir}`)
+  console.log(`на PATH текущего процесса: ${present ? 'да' : 'нет'}`)
+  if (!present) {
+    console.log('\nТолько для своей сессии PowerShell:')
+    console.log(`  $env:PATH = "${dir};$env:PATH"`)
+    console.log('\nПостоянно (переменная пользователя, без прав администратора):')
+    console.log(`  [Environment]::SetEnvironmentVariable('PATH', "${dir};" + [Environment]::GetEnvironmentVariable('PATH','User'), 'User')`)
+    console.log('\nПлагину это не нужно: он выставляет PATH сам, только для своих процессов.')
+  }
+}
+
+/** How far the pin lags behind upstream — the maintenance question that starts every bump. */
+async function checkUpstream() {
+  const manifest = JSON.parse(await readFile(new URL('../manifest.json', import.meta.url), 'utf8'))
+  const { repo, commit, date } = manifest.upstream
+  console.log(`upstream : ${repo}`)
+  console.log(`pinned   : ${commit.slice(0, 10)} (${date})`)
+
+  const response = await fetch(`https://api.github.com/repos/${repo}/compare/${commit}...HEAD`, {
+    headers: { 'User-Agent': 'dsh-diagram-design', Accept: 'application/vnd.github+json' },
+  }).catch(error => ({ ok: false, status: error?.message }))
+
+  if (!response.ok) {
+    console.log(`\nне удалось сравнить: HTTP ${response.status ?? '?'}`)
+    console.log('Проверь сеть или загляни в https://github.com/' + repo + '/commits')
+    return 1
+  }
+
+  const data = await response.json()
+  console.log(`\nстатус   : ${data.status} · впереди на ${data.ahead_by} коммит(ов)`)
+  if (!data.ahead_by) {
+    console.log('Пин актуален — обновлять нечего.')
+    return 0
+  }
+
+  console.log('\nкоммиты (свежие первыми):')
+  for (const item of [...(data.commits ?? [])].reverse().slice(0, 10)) {
+    console.log(`  ${item.sha.slice(0, 8)}  ${item.commit.author.date.slice(0, 10)}  ${item.commit.message.split('\n')[0]}`)
+  }
+
+  const files = data.files ?? []
+  const relevant = files.filter(entry => entry.filename.startsWith(manifest.upstream.skillPath))
+  console.log(`\nфайлов изменено: ${files.length}, из них внутри ${manifest.upstream.skillPath}: ${relevant.length}`)
+  for (const entry of relevant.slice(0, 12)) console.log(`  ${entry.status.padEnd(8)} ${entry.filename}`)
+  if (relevant.length > 12) console.log(`  … ещё ${relevant.length - 12}`)
+
+  console.log('\nПорядок обновления: поправь manifest.json (commit, date, tarball, tarballSha256, expectedFiles),')
+  console.log('затем проверь пилотно: node scripts/setup.mjs --pin <sha>, и только потом поднимай версию бандла.')
+  return 0
 }
 
 function printReport(report) {
@@ -99,6 +157,15 @@ async function main() {
     return 0
   }
 
+  if (has('--print-path')) {
+    printPath()
+    return 0
+  }
+
+  if (has('--check-upstream')) {
+    return await checkUpstream()
+  }
+
   const report = await provision({
     dryRun: has('--dry-run'),
     offline: has('--offline'),
@@ -116,8 +183,9 @@ async function main() {
   return report.ok || report.dryRun ? 0 : 1
 }
 
-const code = await main().catch(error => {
+// exitCode, not process.exit(): a pending fetch/undici handle is still closing and
+// exiting underneath it trips a libuv assertion on Windows.
+process.exitCode = await main().catch(error => {
   console.error(`failed: ${error?.stack ?? error}`)
   return 1
 })
-process.exit(code)
