@@ -65,12 +65,12 @@ Through the UI — **Plugins → Add plugin** with:
 dsh-diagram-design
 ```
 
-Or one terminal command (use your own profile name; the desktop build calls it `desktop`):
+Or one terminal command (`web` is the default profile name; substitute your own if it differs):
 
 ```bash
-dsh plugin --profile desktop add dsh-diagram-design
-# other builds may name the profile web:
-# dsh plugin --profile web add dsh-diagram-design
+dsh plugin --profile web add dsh-diagram-design
+# this desktop build names the profile desktop:
+# dsh plugin --profile desktop add dsh-diagram-design
 ```
 
 Upgrading is the **update** button on the Plugins page: because the package is in the registry, a new
@@ -252,13 +252,13 @@ Obsidian не рисует ни `<svg>` внутри блока кода, ни `
 dsh-diagram-design
 ```
 
-Одной командой в терминале (профиль подставьте свой; в десктопной сборке он называется
-`desktop`):
+Одной командой в терминале (`web` — имя профиля по умолчанию; если у вас оно другое, подставьте
+своё):
 
 ```bash
-dsh plugin --profile desktop add dsh-diagram-design
-# в других сборках профиль может называться web:
-# dsh plugin --profile web add dsh-diagram-design
+dsh plugin --profile web add dsh-diagram-design
+# в этой десктопной сборке профиль называется desktop:
+# dsh plugin --profile desktop add dsh-diagram-design
 ```
 
 Обновление — кнопка «обновить» на странице плагинов: пакет реестровый, новая версия появляется там
