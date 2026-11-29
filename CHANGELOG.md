@@ -10,6 +10,14 @@
 
 ## [Unreleased]
 
+## [1.4.2] — 2026-11-29
+
+### Исправлено
+
+- **Порядок в команде установки.** `--profile web` теперь идёт первым как имя по умолчанию, а
+  `desktop` — как пример конкретной сборки. Раньше было наоборот, и читалось, будто `web` —
+  особый случай.
+
 ## [1.4.1] — 2026-11-29
 
 Только документация, кода это не касается.
@@ -188,6 +196,10 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.4.2 (2026-11-29)** — the install command now leads with `--profile web`, the default profile
+name, and shows `desktop` as one build's name for it. Previously it read as if `web` were the
+special case.
 
 **1.4.1 (2026-11-29)** — documentation only, no code change. English is now the primary language of
 the repository: `README.md` and `docs/DETAIL.md` open in English with the Russian block below, and
