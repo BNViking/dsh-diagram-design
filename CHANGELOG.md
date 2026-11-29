@@ -10,6 +10,25 @@
 
 ## [Unreleased]
 
+## [1.4.1] — 2026-11-29
+
+Только документация, кода это не касается.
+
+### Изменено
+
+- **Английский стал основным языком репозитория**, русский — вторым блоком. README и `docs/DETAIL.md`
+  теперь начинаются с английского: каталог плагинов двуязычный (EN/中文), и листинг читается с
+  первого экрана.
+- Описание репозитория на GitHub переписано по-английски, домашней страницей указана страница
+  пакета в npm.
+
+### Добавлено
+
+- Раздел «Network and files» / «Сеть и файлы»: что плагин скачивает (скилл с GitHub, `playwright` с
+  PyPI, Chromium с CDN Playwright, версия с npm) и куда пишет (только `<DSH_HOME>/diagram-design/` и
+  `~/.diagram-design/profiles/`). Каталог требует явно объявлять внешние сервисы — теперь объявлены.
+- Категория каталога — **Tools & Capabilities** (`tools`), подкатегория «Files & system».
+
 ## [1.4.0] — 2026-11-28
 
 ### Добавлено
@@ -169,6 +188,12 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.4.1 (2026-11-29)** — documentation only, no code change. English is now the primary language of
+the repository: `README.md` and `docs/DETAIL.md` open in English with the Russian block below, and
+the GitHub description is English, pointing at the npm page. A "Network and files" section states
+what the plugin downloads and what it writes on disk, and the directory category is declared
+(Tools & Capabilities → "Files & system").
 
 **1.4.0 (2026-11-28)** — the package now lives in npm, which is what makes updates visible in
 Plugins: the app checks versions only for packages with `update === 'registry'`, and a git spec

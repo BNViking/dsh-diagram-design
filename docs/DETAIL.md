@@ -1,6 +1,90 @@
 # Diagram Design
 
-Русский · [English below](#english)
+English · [Русский ниже](#русский)
+
+## What this bundle does
+
+It installs the upstream **diagram-design** agent skill into DeepSeek Harness and keeps it
+working: the skill produces editorial diagrams as one self-contained HTML file with inline SVG.
+
+The skill is not packaged here. It is downloaded from `cathrynlavery/diagram-design` at the commit
+recorded in `manifest.json`, verified against SHA-256, and unpacked under
+`<DSH_HOME>/diagram-design/skills/diagram-design/`.
+
+## Provisioning happens by itself
+
+Installing the bundle is the only step. On activation the plugin checks its state and, when the
+skill is missing or the pinned commit changed, runs:
+
+1. download the archive (or reuse `cache/`), verify SHA-256;
+2. unpack only `skills/diagram-design`, checking the expected file count;
+3. create a Python virtual environment and install `playwright==1.60.0`;
+4. install a Chromium build only when no matching build is already cached;
+5. write a `python3` shim and put it in front of `PATH` for spawned shells;
+6. verify itself: `self_check.py`, `mermaid_extract.py`, `export_svg.py` and, when a browser is
+   present, `export_png.py`.
+
+A missing skill root does not need a restart: the skill provider watches the target directory, so
+the skill enters the catalogue as soon as the files exist.
+
+## Inline preview
+
+A fenced block tagged `diagram` whose body contains an `<svg>` renders straight in the chat feed:
+no file to open. While the fence is still streaming the plain code block stays; a body containing
+`<script>`, an event handler, `javascript:` or an external image stays a code block instead of
+becoming markup.
+
+## Markdown and Obsidian
+
+Obsidian renders neither an `<svg>` inside a code block nor an `.html` file, so a diagram reaches a
+note as an image or as inline SVG: `/diagram-md <file.html> [--obsidian|--inline]`. By default the
+`.svg` and a `.md` with `![](….svg)` appear beside the diagram; `--obsidian` writes a
+`![[….svg]]` embed for a vault, `--inline` puts the SVG into the note itself.
+`--out <dir>` sends the image there (the note stays beside its source) and computes a relative
+link — handy when a vault keeps images in `assets/`.
+
+## Commands
+
+`/diagram-setup`, `/diagram-doctor`, `/diagram-check`, `/diagram-verify`, `/diagram-export`,
+`/diagram-import`, `/diagram-profile`.
+
+`/diagram-check`, `/diagram-verify` and `/diagram-export` accept several files, a directory or
+`--all`; `/diagram-list` lists the project's diagrams.
+
+## Configuration
+
+| Key | Default | Meaning |
+|---|---|---|
+| `autoProvision` | `true` | provision on activation |
+| `browser` | `auto` | `auto` downloads Chromium when missing; `skip` never does |
+
+An unknown value does not change behaviour silently: a warning is logged and the default is used.
+
+## What can be unavailable, and how you find out
+
+| Situation | Effect | Where it shows |
+|---|---|---|
+| no Python with pip | export, import and check commands unavailable | model context line, `/diagram-doctor`, `/diagram-setup` |
+| no Chromium and `browser: skip` | PNG and PDF unavailable | `/diagram-doctor` |
+| network blocked on first run | skill not installed; generation unavailable | error recorded in `state.json` and `logs/provision.log` |
+| reprovisioning failed recently | automatic retry waits an hour | `/diagram-setup` retries immediately |
+
+## Limits
+
+- Layout quality depends on the model; the same prompt can differ twice.
+- The output is a rendered artefact, not an editable source.
+- For diagrams that live in git and change every sprint, upstream recommends Mermaid instead.
+
+## Attribution
+
+`diagram-design` — MIT, © Cathryn Lavery (LittleMight). This bundle is unofficial and not
+affiliated with or endorsed by the upstream author.
+
+---
+
+## Русский
+
+[English выше](#dsh-diagram-design)
 
 ## Что делает этот бандл
 
@@ -81,85 +165,3 @@ Obsidian не рисует `<svg>` в блоке кода и не показыв
 
 `diagram-design` — MIT, © Cathryn Lavery (LittleMight). Этот бандл неофициальный, не связан с
 автором апстрима и не одобрен им.
-
----
-
-# English
-
-## What this bundle does
-
-It installs the upstream **diagram-design** agent skill into DeepSeek Harness and keeps it
-working: the skill produces editorial diagrams as one self-contained HTML file with inline SVG.
-
-The skill is not packaged here. It is downloaded from `cathrynlavery/diagram-design` at the commit
-recorded in `manifest.json`, verified against SHA-256, and unpacked under
-`<DSH_HOME>/diagram-design/skills/diagram-design/`.
-
-## Provisioning happens by itself
-
-Installing the bundle is the only step. On activation the plugin checks its state and, when the
-skill is missing or the pinned commit changed, runs:
-
-1. download the archive (or reuse `cache/`), verify SHA-256;
-2. unpack only `skills/diagram-design`, checking the expected file count;
-3. create a Python virtual environment and install `playwright==1.60.0`;
-4. install a Chromium build only when no matching build is already cached;
-5. write a `python3` shim and put it in front of `PATH` for spawned shells;
-6. verify itself: `self_check.py`, `mermaid_extract.py`, `export_svg.py` and, when a browser is
-   present, `export_png.py`.
-
-A missing skill root does not need a restart: the skill provider watches the target directory, so
-the skill enters the catalogue as soon as the files exist.
-
-## Inline preview
-
-A fenced block tagged `diagram` whose body contains an `<svg>` renders straight in the chat feed:
-no file to open. While the fence is still streaming the plain code block stays; a body containing
-`<script>`, an event handler, `javascript:` or an external image stays a code block instead of
-becoming markup.
-
-## Markdown and Obsidian
-
-Obsidian renders neither an `<svg>` inside a code block nor an `.html` file, so a diagram reaches a
-note as an image or as inline SVG: `/diagram-md <file.html> [--obsidian|--inline]`. By default the
-`.svg` and a `.md` with `![](….svg)` appear beside the diagram; `--obsidian` writes a
-`![[….svg]]` embed for a vault, `--inline` puts the SVG into the note itself.
-`--out <dir>` sends the image there (the note stays beside its source) and computes a relative
-link — handy when a vault keeps images in `assets/`.
-
-## Commands
-
-`/diagram-setup`, `/diagram-doctor`, `/diagram-check`, `/diagram-verify`, `/diagram-export`,
-`/diagram-import`, `/diagram-profile`.
-
-`/diagram-check`, `/diagram-verify` and `/diagram-export` accept several files, a directory or
-`--all`; `/diagram-list` lists the project's diagrams.
-
-## Configuration
-
-| Key | Default | Meaning |
-|---|---|---|
-| `autoProvision` | `true` | provision on activation |
-| `browser` | `auto` | `auto` downloads Chromium when missing; `skip` never does |
-
-An unknown value does not change behaviour silently: a warning is logged and the default is used.
-
-## What can be unavailable, and how you find out
-
-| Situation | Effect | Where it shows |
-|---|---|---|
-| no Python with pip | export, import and check commands unavailable | model context line, `/diagram-doctor`, `/diagram-setup` |
-| no Chromium and `browser: skip` | PNG and PDF unavailable | `/diagram-doctor` |
-| network blocked on first run | skill not installed; generation unavailable | error recorded in `state.json` and `logs/provision.log` |
-| reprovisioning failed recently | automatic retry waits an hour | `/diagram-setup` retries immediately |
-
-## Limits
-
-- Layout quality depends on the model; the same prompt can differ twice.
-- The output is a rendered artefact, not an editable source.
-- For diagrams that live in git and change every sprint, upstream recommends Mermaid instead.
-
-## Attribution
-
-`diagram-design` — MIT, © Cathryn Lavery (LittleMight). This bundle is unofficial and not
-affiliated with or endorsed by the upstream author.
