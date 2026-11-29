@@ -82,6 +82,8 @@ dsh-diagram-design
 
 ```bash
 dsh plugin --profile desktop add dsh-diagram-design
+# в других сборках профиль может называться web:
+# dsh plugin --profile web add dsh-diagram-design
 ```
 
 Обновление — кнопка «обновить» на странице плагинов: пакет реестровый, новая версия появляется там
@@ -170,6 +172,23 @@ CLI не обязателен: он для диагностики и офлай�
 [dsh-plugin.org](https://dsh-plugin.org/) индексирует плагины. Совместимость: DSH `0.2.2-rc.5` и
 новее, Windows и Linux. Лицензия MIT.
 
+Категория каталога: **Tools & Capabilities** (`tools`), подкатегория «Files & system».
+
+## Сеть и файлы
+
+Что плагин делает снаружи — полностью, без скрытых обращений:
+
+| Куда | Зачем | Когда |
+|---|---|---|
+| `codeload.github.com` | скачать скилл `diagram-design` по закреплённому коммиту | при первой установке и при смене пина |
+| `pypi.org` | поставить `playwright` в своё окружение | при первой установке |
+| CDN Playwright | докачать Chromium | один раз, если браузера нет |
+| `registry.npmjs.org` | версия в `/diagram-doctor` | по вызову команды |
+
+Пишет только в `<DSH_HOME>/diagram-design/` (скилл, venv, журналы) и в `~/.diagram-design/profiles/`
+(ваши бренд-профили). Серверов не поднимает, учётных данных не собирает, телеметрии и аналитики
+нет. Секреты не нужны — доступ к GitHub и PyPI анонимный.
+
 ---
 
 # English
@@ -237,6 +256,8 @@ Or one terminal command (use your own profile name; the desktop build calls it `
 
 ```bash
 dsh plugin --profile desktop add dsh-diagram-design
+# other builds may name the profile web:
+# dsh plugin --profile web add dsh-diagram-design
 ```
 
 Upgrading is the **update** button on the Plugins page: because the package is in the registry, a new
@@ -325,3 +346,20 @@ Lavery; official builds come only from its own repository. See `NOTICE`.
 The repository carries the `dsh-plugin` topic and ships to npm — the two signals
 [dsh-plugin.org](https://dsh-plugin.org/) uses to index plugins. Compatibility: DSH `0.2.2-rc.5`
 and newer, Windows and Linux. License: MIT.
+
+Directory category: **Tools & Capabilities** (`tools`), subcategory "Files & system".
+
+## Network and files
+
+Everything the plugin touches outside the machine, with no hidden calls:
+
+| Destination | Purpose | When |
+|---|---|---|
+| `codeload.github.com` | fetch the `diagram-design` skill at a pinned commit | first install, and when the pin changes |
+| `pypi.org` | install `playwright` into its own environment | first install |
+| Playwright CDN | download Chromium | once, if the browser is absent |
+| `registry.npmjs.org` | version shown by `/diagram-doctor` | when the command runs |
+
+It writes only to `<DSH_HOME>/diagram-design/` (skill, venv, logs) and `~/.diagram-design/profiles/`
+(your brand profiles). No servers, no credentials, no telemetry or analytics. No secrets are needed:
+GitHub and PyPI access is anonymous.
