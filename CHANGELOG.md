@@ -10,6 +10,14 @@
 
 ## [Unreleased]
 
+## [1.4.3] — 2026-12-02
+
+### Исправлено
+
+- **GitHub не распознавал лицензию** (`NOASSERTION` в API и `--` вместо MIT в карточке
+  репозитория). Причина — примечание после `---` в конце `LICENSE`: оно ломало распознавание
+  стандартного текста. Примечание переехало в `NOTICE`, `LICENSE` стал каноническим MIT.
+
 ## [1.4.2] — 2026-11-29
 
 ### Исправлено
@@ -196,6 +204,10 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.4.3 (2026-12-02)** — GitHub reported the licence as `NOASSERTION`: the note appended after a
+`---` separator at the end of `LICENSE` broke recognition of the standard text. The note moved to
+`NOTICE` and `LICENSE` is now canonical MIT.
 
 **1.4.2 (2026-11-29)** — the install command now leads with `--profile web`, the default profile
 name, and shows `desktop` as one build's name for it. Previously it read as if `web` were the

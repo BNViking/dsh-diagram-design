@@ -22,6 +22,10 @@ dsh-diagram-design
 Код этого репозитория (манифест бандла, патч лоадера, скрипты провижининга, команды,
 документация) распространяется по MIT; см. LICENSE.
 
+Лицензия MIT в LICENSE покрывает только установщик и код адаптера в этом репозитории.
+Скилл diagram-design — отдельная работа: MIT, © Cathryn Lavery (LittleMight),
+https://github.com/cathrynlavery/diagram-design.
+
 Иконка плагина (icon.svg) — собственная работа автора, производная от его же эмблемы. Она не
 взята из апстрима diagram-design и не связана с его артом.
 
@@ -58,6 +62,10 @@ No file from that repository is stored in this repository or redistributed in th
 
 The code in this repository (bundle manifest, loader patch, provisioning scripts, commands,
 documentation) is MIT licensed; see LICENSE.
+
+The MIT licence in LICENSE covers the installer and adapter code in this repository only.
+The diagram-design skill is a separate work: MIT, © Cathryn Lavery (LittleMight),
+https://github.com/cathrynlavery/diagram-design.
 
 The plugin icon (icon.svg) is the author's own artwork, derived from the author's own emblem. It is
 not taken from, based on, or related to upstream diagram-design artwork, and it grants no rights to
