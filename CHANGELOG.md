@@ -10,6 +10,16 @@
 
 ## [Unreleased]
 
+## [1.4.4] — 2026-12-04
+
+### Добавлено
+
+- **Явное разрешение на размещение в каталоге dsh-plugin.org.** В README появился абзац, где проект
+  разрешает [DSH Plugin](https://dsh-plugin.org/) включить репозиторий в каталог и показывать данные
+  о плагине. Формулировка дана на трёх языках (английский, китайский, русский) — так же, как её
+  указывают плагины, уже принятые в каталог. Причина: без этого абзаца автоматический отбор
+  репозиторий пропускает, хотя все опубликованные требования на /submit выполнены.
+
 ## [1.4.3] — 2026-12-02
 
 ### Исправлено
@@ -204,6 +214,11 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.4.4 (2026-12-04)** — the README now carries an explicit listing permission: the project
+authorizes [DSH Plugin](https://dsh-plugin.org/) to include this repository and display its plugin
+information, in English, Chinese and Russian. Without that statement the automated selection skips
+the repository even though every requirement published on /submit is met.
 
 **1.4.3 (2026-12-02)** — GitHub reported the licence as `NOASSERTION`: the note appended after a
 `---` separator at the end of `LICENSE` broke recognition of the standard text. The note moved to

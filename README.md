@@ -162,6 +162,14 @@ and newer, Windows and Linux. License: MIT.
 
 Directory category: **Tools & Capabilities** (`tools`), subcategory "Files & system".
 
+### Listing permission
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+Проект разрешает [DSH Plugin](https://dsh-plugin.org/) включить этот репозиторий в каталог и показывать информацию о плагине на этом сайте.
+
 ## Network and files
 
 Everything the plugin touches outside the machine, with no hidden calls:
@@ -348,6 +356,14 @@ CLI не обязателен: он для диагностики и офлай�
 новее, Windows и Linux. Лицензия MIT.
 
 Категория каталога: **Tools & Capabilities** (`tools`), подкатегория «Files & system».
+
+### Разрешение на размещение
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+Проект разрешает [DSH Plugin](https://dsh-plugin.org/) включить этот репозиторий в каталог и показывать информацию о плагине на этом сайте.
 
 ## Сеть и файлы
 
