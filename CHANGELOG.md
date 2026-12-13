@@ -10,6 +10,31 @@
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-13
+
+### Изменено
+
+- **Пин апстрима поднят:** `795eec47` (2026-11-26) → `d6783b4a` (2026-12-13), 130 коммитов,
+  манифест апстрима 2.6.246. Скилл вырос с 326 до **342 файлов**: добавились типы
+  `packet-structure` и `procedure-chart`, пресеты `blueprint`, `graphite`, `mono-print`, шаблон
+  `template-explore.html`, скрипты `mcp_server.py`, `report_issue.py`,
+  `verify_problem_investigation.py` и новый пример расследования.
+- Хеш тарбола и число файлов в `manifest.json`, `NOTICE` и README обновлены; проверка `sha256`
+  проходит, `self_check`, `verify_geometry`, экспорт SVG/PNG — без замечаний.
+
+### Исправлено
+
+- **Провижининг мог навсегда пропустить установку после сбоя.** Если извлечение падало (например,
+  не совпал хеш тарбола), состояние всё равно записывало новый коммит, и следующий прогон отвечал
+  «already at …», оставляя на диске старый скилл под именем нового. Теперь пропуск делается только
+  когда на диске ровно столько файлов, сколько объявлено в манифесте; при расхождении установка
+  повторяется, а в предупреждениях видно, чего не хватает.
+
+### Примечание
+
+- Для свежего коммита codeload отдаёт архив, который затем кэширует уже с другими gzip-метаданными,
+  поэтому хеш фиксируется после повторного скачивания: первый и второй ответы могут отличаться.
+
 ## [1.4.4] — 2026-12-04
 
 ### Добавлено
@@ -214,6 +239,14 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.5.0 (2026-12-13)** — the upstream pin moves from `795eec47` (2026-11-26) to `d6783b4a`
+(2026-12-13), 130 commits and upstream manifest 2.6.246. The skill grows from 326 to 342 files:
+new `packet-structure` and `procedure-chart` types, `blueprint`/`graphite`/`mono-print` presets, an
+explore template, and the `mcp_server.py`, `report_issue.py`, `verify_problem_investigation.py`
+scripts. Also fixes a provisioning trap: a failed extraction still recorded the new commit, so the
+next run reported "already at …" and left the old skill on disk under the new name; the skip now
+requires the declared file count to match what is actually installed.
 
 **1.4.4 (2026-12-04)** — the README now carries an explicit listing permission: the project
 authorizes [DSH Plugin](https://dsh-plugin.org/) to include this repository and display its plugin

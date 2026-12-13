@@ -7,7 +7,7 @@ dsh-diagram-design
 закреплённого по коммиту:
 
   репозиторий: https://github.com/cathrynlavery/diagram-design
-  коммит:      795eec47fd376e5dda0b9e056a49520060cd2f13 (2026-11-26)
+  коммит:      d6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8 (2026-12-13)
   путь скилла: skills/diagram-design
   версия:      2.6
   лицензия:    MIT
@@ -15,7 +15,7 @@ dsh-diagram-design
 
 Архив сверяется по SHA-256 до распаковки:
 
-  e7ca14a49a07a599fe11562428762ac8c2060f3e32e5b2930be78b6e5353b58e
+  1cac7d6b185ee674fe5732fdbea28cf8c14900a87243f733803d044bb7374038
 
 Ни один файл из того репозитория не хранится и не распространяется этим пакетом.
 
@@ -48,7 +48,7 @@ The skill itself is not part of this package. It is fetched at install time from
 repository, pinned by commit:
 
   repository: https://github.com/cathrynlavery/diagram-design
-  commit:     795eec47fd376e5dda0b9e056a49520060cd2f13 (2026-11-26)
+  commit:     d6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8 (2026-12-13)
   skill path: skills/diagram-design
   version:    2.6
   license:    MIT
@@ -56,7 +56,7 @@ repository, pinned by commit:
 
 The tarball is verified against SHA-256 before anything is unpacked:
 
-  e7ca14a49a07a599fe11562428762ac8c2060f3e32e5b2930be78b6e5353b58e
+  1cac7d6b185ee674fe5732fdbea28cf8c14900a87243f733803d044bb7374038
 
 No file from that repository is stored in this repository or redistributed in this package.
 

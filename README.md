@@ -88,7 +88,7 @@ Everything lives outside the package, so upgrades never touch it:
 
 | Path | Content |
 |---|---|
-| `<DSH_HOME>/diagram-design/skills/diagram-design/` | the fetched skill (326 files) |
+| `<DSH_HOME>/diagram-design/skills/diagram-design/` | the fetched skill (342 files) |
 | `<DSH_HOME>/diagram-design/venv/` | Python virtual environment with Playwright |
 | `<DSH_HOME>/diagram-design/bin/python3.cmd` | `python3` shim for spawned shells |
 | `<DSH_HOME>/diagram-design/state.json` | what is installed, and the last error |
@@ -284,7 +284,7 @@ dsh plugin --profile web add dsh-diagram-design
 
 | Путь | Что там |
 |---|---|
-| `<DSH_HOME>/diagram-design/skills/diagram-design/` | скачанный скилл (326 файлов) |
+| `<DSH_HOME>/diagram-design/skills/diagram-design/` | скачанный скилл (342 файла) |
 | `<DSH_HOME>/diagram-design/venv/` | Python-окружение с Playwright |
 | `<DSH_HOME>/diagram-design/bin/python3.cmd` | шим `python3` для порождённых shell'ов |
 | `<DSH_HOME>/diagram-design/state.json` | что установлено и последняя ошибка |

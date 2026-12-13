@@ -1,16 +1,16 @@
 {
   "upstream": {
     "repo": "cathrynlavery/diagram-design",
-    "commit": "795eec47fd376e5dda0b9e056a49520060cd2f13",
-    "date": "2026-11-26",
+    "commit": "d6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8",
+    "date": "2026-12-13",
     "license": "MIT",
     "author": "Cathryn Lavery (LittleMight)",
     "skillPath": "skills/diagram-design",
     "skillVersion": "2.6",
-    "tarball": "https://codeload.github.com/cathrynlavery/diagram-design/tar.gz/795eec47fd376e5dda0b9e056a49520060cd2f13",
-    "tarballBytes": 23671328,
-    "tarballSha256": "e7ca14a49a07a599fe11562428762ac8c2060f3e32e5b2930be78b6e5353b58e",
-    "expectedFiles": 326,
+    "tarball": "https://codeload.github.com/cathrynlavery/diagram-design/tar.gz/d6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8",
+    "tarballBytes": 24806432,
+    "tarballSha256": "1cac7d6b185ee674fe5732fdbea28cf8c14900a87243f733803d044bb7374038",
+    "expectedFiles": 342,
     "scripts": [
       "drawio_extract.py",
       "excalidraw_extract.py",
