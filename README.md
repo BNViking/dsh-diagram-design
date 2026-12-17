@@ -158,7 +158,7 @@ Lavery; official builds come only from its own repository. See `NOTICE`.
 
 The repository carries the `dsh-plugin` topic and ships to npm — the two signals
 [dsh-plugin.org](https://dsh-plugin.org/) uses to index plugins. Compatibility: DSH `0.2.2-rc.5`
-and newer, Windows and Linux. License: MIT.
+through `0.3.x`, Windows and Linux. License: MIT.
 
 Directory category: **Tools & Capabilities** (`tools`), subcategory "Files & system".
 
@@ -352,8 +352,7 @@ CLI не обязателен: он для диагностики и офлай�
 ## Каталог плагинов
 
 Репозиторий помечен топиком `dsh-plugin` и публикуется в npm — по этим двум признакам каталог
-[dsh-plugin.org](https://dsh-plugin.org/) индексирует плагины. Совместимость: DSH `0.2.2-rc.5` и
-новее, Windows и Linux. Лицензия MIT.
+[dsh-plugin.org](https://dsh-plugin.org/) индексирует плагины. Совместимость: DSH `0.2.2-rc.5` — `0.3.x`, Windows и Linux. Лицензия MIT.
 
 Категория каталога: **Tools & Capabilities** (`tools`), подкатегория «Files & system».
 

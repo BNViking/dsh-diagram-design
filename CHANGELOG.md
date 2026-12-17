@@ -10,6 +10,27 @@
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-17
+
+### Совместимость с DSH 0.3.0-rc.3
+
+- `engines.dsh` расширен: `>=0.2.2-rc.5 <0.3.0-0` → `>=0.2.2-rc.5 <0.4.0-0`. После обновления DSH до
+  0.3.0-rc.3 плагин отклонялся как несовместимый по объявленному диапазону, хотя ломки поверхностей,
+  которые он использует, не было.
+- `dsh.client.inject` указывает на `@deepseek-ai/dsh-client-ui-chat`: слот
+  `conversation.chat.markdown.fence` теперь объявлен в этом пакете (раньше — в
+  `dsh-client-ui-conversation`). Контракт слота не изменился: `lang`, `code`, `streaming`, `meta`,
+  `children`, `entryKey` — нижний регистр языка.
+
+### Проверено
+
+- Guides 0.2.2-rc.5 → 0.3.0-rc.2: React 19 (клиент строит элементы только `createElement`),
+  «bundle rows load their bundle's package», динамические клиентские пакеты, `usePresentation` для
+  `conversation.chat.node` — плагина не касаются.
+- По установленным пакетам 0.3.0-rc.3: `ctx.commands.register` (форма регистрации и handler не
+  изменились), `systemPrompt.context`, конфиг `dsh-skill-filesystem` (`providerName`,
+  `includeDefaultRoots`, `watch`, `customSkillDirs`), `ctx.slots.inject/register` — на месте.
+
 ## [1.5.0] — 2026-12-13
 
 ### Изменено
@@ -239,6 +260,12 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.6.0 (2026-12-17)** — DSH 0.3.0-rc.3 compatibility. `engines.dsh` now reads
+`>=0.2.2-rc.5 <0.4.0-0` (the previous range ended at `<0.3.0-0`, so the plugin was refused as
+incompatible after the upgrade even though none of its surfaces broke). `dsh.client.inject` points at
+`@deepseek-ai/dsh-client-ui-chat`: the `conversation.chat.markdown.fence` slot now lives in that
+package, and its contract (lang, code, streaming, meta, children, entryKey) is unchanged.
 
 **1.5.0 (2026-12-13)** — the upstream pin moves from `795eec47` (2026-11-26) to `d6783b4a`
 (2026-12-13), 130 commits and upstream manifest 2.6.246. The skill grows from 326 to 342 files:
