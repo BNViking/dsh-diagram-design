@@ -147,28 +147,12 @@ The CLI is optional. It exists for diagnosis and offline installs.
 
 Semantic versioning: `MAJOR` breaks an installed setup, `MINOR` adds behaviour, `PATCH` fixes.
 `CHANGELOG.md` is the record, and `scripts/verify.mjs` ties it to `package.json`, so a release
-cannot be tagged with an unrecorded version. Current version — **v1.0.0**.
+cannot be tagged with an unrecorded version.
 
 ## Unofficial
 
 Not affiliated with or endorsed by LittleMight. `diagram-design` is MIT licensed, © Cathryn
 Lavery; official builds come only from its own repository. See `NOTICE`.
-
-## Plugin directory
-
-The repository carries the `dsh-plugin` topic and ships to npm — the two signals
-[dsh-plugin.org](https://dsh-plugin.org/) uses to index plugins. Compatibility: DSH `0.2.2-rc.5`
-through `0.3.x`, Windows and Linux. License: MIT.
-
-Directory category: **Tools & Capabilities** (`tools`), subcategory "Files & system".
-
-### Listing permission
-
-This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
-
-本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
-
-Проект разрешает [DSH Plugin](https://dsh-plugin.org/) включить этот репозиторий в каталог и показывать информацию о плагине на этом сайте.
 
 ## Network and files
 
@@ -342,27 +326,12 @@ CLI не обязателен: он для диагностики и офлай�
 
 Версионирование по semver: `MAJOR` ломает установку, `MINOR` добавляет поведение, `PATCH`
 исправляет. Журнал — `CHANGELOG.md`, и `scripts/verify.mjs` сверяет его с `package.json`, так что
-версию без записи отметить нельзя. Текущая версия — **v1.0.0**.
+версию без записи отметить нельзя.
 
 ## Неофициально
 
 Проект не связан с LittleMight и не одобрен ими. `diagram-design` распространяется по MIT,
 © Cathryn Lavery; официальные сборки выходят только из его репозитория. Подробности — `NOTICE`.
-
-## Каталог плагинов
-
-Репозиторий помечен топиком `dsh-plugin` и публикуется в npm — по этим двум признакам каталог
-[dsh-plugin.org](https://dsh-plugin.org/) индексирует плагины. Совместимость: DSH `0.2.2-rc.5` — `0.3.x`, Windows и Linux. Лицензия MIT.
-
-Категория каталога: **Tools & Capabilities** (`tools`), подкатегория «Files & system».
-
-### Разрешение на размещение
-
-This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
-
-本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
-
-Проект разрешает [DSH Plugin](https://dsh-plugin.org/) включить этот репозиторий в каталог и показывать информацию о плагине на этом сайте.
 
 ## Сеть и файлы
 

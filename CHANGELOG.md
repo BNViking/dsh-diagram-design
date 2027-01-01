@@ -10,6 +10,16 @@
 
 ## [Unreleased]
 
+## [1.6.2] — 2027-01-01
+
+### Убрано
+
+- Разделы README, написанные под каталог dsh-plugin.org: «Plugin directory» / «Каталог плагинов»,
+  разрешение на размещение на трёх языках и категория каталога. В каталог не подаёмся. История
+  остаётся в записях 1.4.4 и 1.5.0; больше ничего про каталог в репозитории нет.
+- Устаревшая строка «Current version — v1.0.0» / «Текущая версия — v1.0.0» — версию показывает
+  бейдж релиза.
+
 ## [1.6.1] — 2027-01-01
 
 ### Исправлено
@@ -281,6 +291,10 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.6.2 (2027-01-01)** — removed the README sections written for the dsh-plugin.org catalogue: the
+"Plugin directory" block, the three-language listing permission and the directory category. We are
+not submitting there. Also dropped the stale "Current version — v1.0.0" line.
 
 **1.6.1 (2027-01-01)** — the plugin's prompt hint vanished after a cold DSH start: it read
 `ctx.get('systemPrompt')` once inside `apply`, so when the service was not up yet the registration was
