@@ -13,7 +13,7 @@
 import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, join, relative } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runInNewContext } from 'node:vm'
 
 import { run } from '../lib/python.mjs'
@@ -492,6 +492,41 @@ record('negative', 'export fails loudly on a missing source', missingFile.code !
   record('client', 'an external image falls back to code', remote === 'CODE')
   const fragment = render({ code: '<svg><use xlink:href="#local"/></svg>' })
   record('client', 'a local reference still renders', fragment?.type === 'figure')
+}
+
+// ---------------------------------------------------------------------------
+// 6d. Host half: the prompt hint must go through ctx.inject, not a one-time
+// ctx.get at apply time — on a cold start the service may not exist yet.
+// ---------------------------------------------------------------------------
+{
+  const { apply } = await import(pathToFileURL(join(here, '..', 'index.js')).href)
+  const injected = []
+  const registeredCommands = []
+  const fakeCtx = {
+    commands: { register: definition => { registeredCommands.push(definition.name); return () => {} } },
+    effect: callback => {
+      const dispose = callback()
+      return typeof dispose === 'function' ? dispose : () => {}
+    },
+    inject: (deps, callback) => { injected.push({ deps, callback }) },
+    get: name => { throw new Error(`apply read optional service ${name} at load time`) },
+    logger: { info() {}, warn() {} },
+  }
+  apply(fakeCtx, { autoProvision: false })
+
+  record('host', 'apply registers every command', registeredCommands.length === 9,
+    `${registeredCommands.length} команд, включая /diagram-doctor: ${registeredCommands.includes('diagram-doctor')}`)
+  const promptInjection = injected.find(item => item.deps?.includes('systemPrompt'))
+  record('host', 'the prompt hint waits for systemPrompt instead of reading it once', Boolean(promptInjection))
+
+  let context = null
+  promptInjection?.callback({
+    systemPrompt: { context: value => { context = value } },
+    effect: callback => callback(),
+  })
+  const text = typeof context?.text === 'function' ? context.text() : ''
+  record('host', 'when systemPrompt is up the diagram hint is registered',
+    context?.name === 'diagram-design-provisioning' && text.includes('```diagram'), context?.name ?? 'контекст не зарегистрирован')
 }
 
 const groups = [...new Set(results.map(item => item.group))]

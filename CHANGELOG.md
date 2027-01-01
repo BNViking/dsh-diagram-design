@@ -10,6 +10,27 @@
 
 ## [Unreleased]
 
+## [1.6.1] — 2027-01-01
+
+### Исправлено
+
+- **Prompt-подсказка плагина пропадала после холодного старта DSH.** Плагин брал
+  `ctx.get('systemPrompt')` один раз в `apply`; если сервис ещё не был готов, регистрация молча
+  пропускалась, и модель не знала про блок ```` ```diagram ````. Теперь регистрация идёт через
+  `ctx.inject(['systemPrompt'], …)`: Cordis запускает её, когда сервис появляется, и перезапускает
+  при перезагрузке сервиса. Замечено на DSH 0.3.0-rc.5 — после обновления и перезапуска приложения
+  подсказка отсутствовала.
+
+### Совместимость с DSH 0.3.0-rc.5
+
+- `engines.dsh` (`>=0.2.2-rc.5 <0.4.0-0`) уже покрывает rc.5 — правка диапазона не потребовалась.
+- Релизы rc.4/rc.5 меняли только Bash/pwsh-инструменты; новых upgrade-гайдов нет.
+- Живая проверка: слот `conversation.chat.markdown.fence` активен, наш слой
+  `dsh-diagram-design/diagram-fence` (`key: diagram`, `order: 5`) — `active: true`; обе строки
+  плагина `fiberPhase: active`; скилл виден в каталоге.
+- В сьют добавлены три проверки Host-половины: регистрация 9 команд, ожидание `systemPrompt`
+  через `inject` и появление подсказки после поднятия сервиса.
+
 ## [1.6.0] — 2026-12-17
 
 ### Совместимость с DSH 0.3.0-rc.3
@@ -260,6 +281,14 @@
 - Результат — отрисованный артефакт, а не редактируемый исходник.
 
 ## English summary
+
+**1.6.1 (2027-01-01)** — the plugin's prompt hint vanished after a cold DSH start: it read
+`ctx.get('systemPrompt')` once inside `apply`, so when the service was not up yet the registration was
+silently skipped. It now goes through `ctx.inject(['systemPrompt'], …)`, which runs when the service
+arrives and re-runs if it restarts. Verified on DSH 0.3.0-rc.5: `engines.dsh` already covered rc.5,
+rc.4/rc.5 touched only the Bash/pwsh tools, and the live check shows the fence layer active: the
+`diagram` key at order 5, both plugin rows `fiberPhase: active`, the skill in the catalogue. Three
+host-half checks were added to the suite.
 
 **1.6.0 (2026-12-17)** — DSH 0.3.0-rc.3 compatibility. `engines.dsh` now reads
 `>=0.2.2-rc.5 <0.4.0-0` (the previous range ended at `<0.3.0-0`, so the plugin was refused as

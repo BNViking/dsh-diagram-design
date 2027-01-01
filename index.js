@@ -51,17 +51,19 @@ export function apply(ctx, config = {}) {
   registerCommands(ctx, config)
 
   let status = { line: '' }
-  const prompt = ctx.get('systemPrompt')
-  if (prompt?.context) {
+  // The prompt service may not be up yet when this plugin activates on a cold
+  // start; reading it once through ctx.get() then silently skipped the hint.
+  // ctx.inject runs this as soon as the service exists, and re-runs on restart.
+  ctx.inject(['systemPrompt'], (inner) => {
     // One line of guidance is cheap and makes the inline layer reachable: the
     // model only pastes an SVG into a fence if it knows the fence is rendered.
     const HINT = 'diagram-design: чтобы показать диаграмму прямо в чате, вставь её <svg> в блок ```diagram; для Markdown и Obsidian есть /diagram-md.'
-    ctx.effect(() => prompt.context({
+    inner.effect(() => inner.systemPrompt.context({
       name: 'diagram-design-provisioning',
       order: 900,
       text: () => (status.line ? `${status.line}\n${HINT}` : HINT),
     }))
-  }
+  })
 
   const refresh = async () => {
     status = { line: statusLine(await readState()) }
